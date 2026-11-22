@@ -1159,12 +1159,12 @@ body {
   </div>
 </footer><a class="top" href="#top" aria-label="맨 위로">↑</a>
 <script>
-//수정: HOME 스탠다드 대표작 3개는 standardSampleIds에 표시 순서대로 YouTube 영상 ID만 입력합니다.//
-const standardSampleIds=['PNCAguZHw4s','WWf1uAG0fnA','m9jXO6A1gNc'];
+//수정: HOME 스탠다드 대표작은 standardSampleIds에 표시 순서대로 YouTube 영상 ID만 입력합니다.//
+const standardSampleIds=['AjfUkRrRGIg','PNCAguZHw4s','WWf1uAG0fnA','m9jXO6A1gNc'];
 //수정: HOME 추가 옵션 카드의 썸네일은 optionImageIds에서 YouTube 영상 ID를 바꿉니다. 3개를 카드 순서대로 반복합니다.//
 const optionImageIds=['RGPOxUEhzpQ','WkQrtfbbyS0','d8gpvOLW9cw'];
 const gallery=document.getElementById('gallery');
-standardSampleIds.forEach((id,i)=>{const a=document.createElement('a');a.className='media';a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';img.alt='스탠다드 작업 예시 '+(i+1);img.loading='lazy';a.append(img);gallery.append(a)});
+standardSampleIds.slice(0, 3).forEach((id,i)=>{const a=document.createElement('a');a.className='media';a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';img.alt='스탠다드 작업 예시 '+(i+1);img.loading='lazy';a.append(img);gallery.append(a)});
 //수정: 세로형 이미지도 배치 확인용 작품 컷입니다. 옵션별 실제 사례로 교체할 수 있습니다.//
 const options=[['2D / 3D 배경','장면의 공간과 분위기'],['Live2D','캐릭터에 더하는 움직임'],['디자인 세트','로고 · 썸네일 · 크레딧'],['Shorts','짧은 화면에 담는 장면'],['UE5 시퀀스','3D 공간과 카메라 연출']];
 options.forEach(([title,description],i)=>{const card=document.createElement('article');card.className='option';const img=document.createElement('img');img.src='https://i.ytimg.com/vi/'+optionImageIds[i%optionImageIds.length]+'/maxresdefault.jpg';img.alt='';img.loading='lazy';const text=document.createElement('div');const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=description;text.append(h,p);card.append(img,text);document.getElementById('options-grid').append(card)});
@@ -1330,6 +1330,18 @@ document.addEventListener('keydown',event => {
 
 //수정: 포트폴리오 추가는 이 배열에 기존 항목을 쉼표로 구분해 복사합니다. id는 고유 주소, youtubeId는 영상 ID, category는 Standard·Signature·Original·Other 중 하나입니다. title은 조회 실패 시 표시되며 uploadOrder가 작을수록 앞에 나옵니다.//
 const portfolioWorks = [
+  {
+    "id": "dw-standard-11",
+    "category": "Standard",
+    "youtubeId": "AjfUkRrRGIg",
+    "title": {
+      "ko": "Yume de Kiss me! (夢でKiss me!) - Miyawaki Sakura (AKB48) ｜ Cover by Shinonome Kone",
+      "ja": "Yume de Kiss me! (夢でKiss me!) - Miyawaki Sakura (AKB48) ｜ Cover by Shinonome Kone",
+      "en": "Yume de Kiss me! (夢でKiss me!) - Miyawaki Sakura (AKB48) ｜ Cover by Shinonome Kone"
+    },
+    "date": "3~5 Days",
+    "uploadOrder": 0
+  },
   {
     "id": "dw-standard-01",
     "category": "Standard",
