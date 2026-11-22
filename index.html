@@ -687,6 +687,10 @@ body.light {
 }
 #contact-page .inquiry-form label { color:var(--estimate-text); font-size:13px; }
 #contact-page .inquiry-form :is(input,textarea)::placeholder { color:var(--estimate-muted); opacity:1; }
+#contact-page .contact-channels { display:grid; gap:12px; margin:0 0 20px; padding:14px 15px; border:1px solid var(--estimate-border); border-radius:16px; background:var(--estimate-surface); font-size:14px; }
+#contact-page .contact-channels div { display:grid; gap:4px; }
+#contact-page .contact-channels dt { color:var(--accent); font-weight:700; }
+#contact-page .contact-channels dd { margin:0; min-width:0; overflow-wrap:anywhere; font-size:calc(clamp(19px,2.15vw,27px) + 2px); }
 #contact-page .contact-faq details { border-color:var(--estimate-border); background:var(--estimate-surface); border-radius:16px; }
 #contact-page .contact-faq details[open] { border-color:#b2d24a73; }
 #contact-page .contact-faq details p { color:var(--estimate-muted); }
@@ -1105,6 +1109,10 @@ body {
     </div>
   </form>
   <aside class="contact-faq" aria-labelledby="contact-faq-title">
+    <dl class="contact-channels">
+      <div><dt>E-mail</dt><dd>studiodwofficial@gmail.com</dd></div>
+      <div><dt>Discord</dt><dd>studiodw</dd></div>
+    </dl>
     <h2 id="contact-faq-title" data-page-copy="faq">자주 묻는 질문</h2>
     <div id="contact-faq-items"></div>
     <section class="contact-terms" aria-labelledby="contact-terms-heading">
