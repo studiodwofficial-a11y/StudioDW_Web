@@ -801,19 +801,6 @@ body.light .required-mark { color:#a52131; }
   margin:6px 0 16px; font-size:clamp(30px,4vw,56px); line-height:1.18; font-weight:800;
 }
 #contact-page > .contact-intro { margin:0; line-height:1.65; }
-.contact-terms { margin-top:28px; }
-.contact-terms-scroll {
-  max-height:min(400px,50svh); overflow:auto; scrollbar-gutter:stable;
-  scrollbar-color:var(--estimate-border-hover) var(--estimate-ground);
-  padding:14px 16px; border:1px solid var(--estimate-border); border-radius:16px;
-  background:var(--estimate-surface); color:var(--estimate-text);
-}
-.contact-terms-scroll section + section {
-  margin-top:13px; padding-top:13px; border-top:1px solid var(--estimate-border);
-}
-.contact-terms-scroll h3 { margin:0 0 5px; font-size:13px; font-weight:700; }
-.contact-terms-scroll p { margin:0; white-space:pre-line; color:var(--estimate-muted); font-size:12px; line-height:1.72; }
-@media(max-width:840px) { .contact-terms-scroll { max-height:min(320px,48svh); } }
 
 /* //수정: Distinct option groups and one consistent control treatment.// */
 .quote-calculator { --quote-radius:14px; }
@@ -933,6 +920,34 @@ body {
 .quote-fields input[role="switch"]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce) {
   .quote-fields input[role="switch"],.quote-fields input[role="switch"]::before { transition:none; }
+}
+.quote-compact { display:none; }
+.quote-summary:focus { outline:2px solid var(--accent); outline-offset:4px; }
+.quote-summary { scroll-margin-block:20px; }
+.quote-original-note { margin:0; color:var(--estimate-muted); font-size:13px; }
+.inquiry-steps { margin:0 0 18px; padding-inline-start:1.4em; color:var(--estimate-muted); line-height:1.7; font-size:13px; }
+#contact-page .inquiry-section-heading { margin:0; font-size:16px; }
+.inquiry-required-note { margin:0; color:var(--estimate-muted); font-size:12px; }
+.inquiry-section-heading small { color:var(--estimate-muted); font-size:12px; font-weight:400; }
+#contact-page .inquiry-form [aria-invalid="true"] { border-color:#ff9b91; scroll-margin-block:16px; }
+.inquiry-field-error { color:#ffb6ae; font-size:12px; line-height:1.5; }
+#inquiry-message { max-height:min(32svh,260px); overflow:auto; }
+@media(max-width:760px) {
+  .quote-compact {
+    display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px 16px;
+    padding:12px 14px; margin-bottom:14px; border:1px solid var(--estimate-border); border-radius:12px;
+  }
+  .quote-compact a { color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
+  .quote-compact strong { display:block; font-variant-numeric:tabular-nums; }
+}
+
+
+#inquiry-copy-draft { cursor:pointer; transition:transform 120ms ease, background-color 180ms ease; }
+#inquiry-copy-draft:active { transform:scale(.97); }
+#inquiry-copy-draft[data-copied] { background:#f2f2ed; border-color:#f2f2ed; }
+@media(prefers-reduced-motion:reduce) {
+  #inquiry-copy-draft { transition:none; }
+  #inquiry-copy-draft:active { transform:none; }
 }
 </style></head>
 <body id="top">
@@ -1078,19 +1093,23 @@ body {
   <p class="eyebrow">CONTACT</p>
   <h1 data-page-copy="formTitle">신청양식 작성기</h1>
   <p class="contact-intro" data-page-copy="contactIntro">프로젝트 정보를 적고, 이메일이나 Discord로 직접 보내 주세요.</p>
+  <ol class="inquiry-steps"><li data-page-copy="stepOne">필수 정보를 입력해 문의 양식을 만듭니다.</li><li data-page-copy="stepTwo">양식을 복사해 이용할 문의 채널로 보내 주세요.</li></ol>
   <div class="contact-layout">
   <form id="inquiry-form" class="inquiry-form" novalidate>
+    <h2 class="inquiry-wide inquiry-section-heading" data-page-copy="requiredHeading">필수 정보</h2>
+    <p class="inquiry-wide inquiry-required-note" data-page-copy="requiredNote">* 표시가 있는 항목은 필수입니다.</p>
 
     <label><span class="inquiry-label"><span data-page-copy="name">신청자명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="name" autocomplete="nickname" data-page-placeholder="nameHint" placeholder="신청자명 또는 활동명을 입력해주세요." required></label>
-    <label><span class="inquiry-label"><span data-page-copy="channel">업로드 채널 (링크)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="channel" type="url" placeholder="https://" required></label>
-    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="song">원곡 링크 (YouTube 등)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="song" type="url" placeholder="https://" required></label>
+    <label><span class="inquiry-label"><span data-page-copy="channel">업로드 채널 또는 채널명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="channel" type="text" inputmode="text" spellcheck="false" placeholder="채널명, @아이디 또는 채널 주소" required></label>
+    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="song">원곡 링크 또는 곡명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="song" type="text" inputmode="text" spellcheck="false" placeholder="곡명 또는 youtu.be/…" required></label>
     <label><span class="inquiry-label"><span data-page-copy="service">신청 타입</span><span class="required-mark" aria-hidden="true">*</span></span><select id="inquiry-service" name="service" required><option value="" data-page-copy="selectOption">선택</option><option value="undecided" data-page-copy="undecided">상담 후 결정</option><option value="Standard">Standard</option><option value="Signature">Signature</option><option value="Original">Original</option></select></label>
     <label><span class="inquiry-label"><span data-page-copy="subtitle">자막 언어</span><span class="required-mark" aria-hidden="true">*</span></span><select name="subtitle" required><option value="" data-page-copy="selectOption">선택</option><option value="ko" data-page-copy="subtitleKo">한국어</option><option value="ja" data-page-copy="subtitleJa">일본어</option><option value="en" data-page-copy="subtitleEn">영어</option></select></label>
+    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="assets">자료 링크 또는 준비 상태</span><span class="required-mark" aria-hidden="true">*</span></span><input name="assets" type="text" inputmode="text" spellcheck="false" placeholder="자료 주소 또는 ‘준비 중’" required></label>
     <section class="inquiry-wide inquiry-quote" aria-labelledby="inquiry-quote-title">
       <h3 id="inquiry-quote-title">PRICE에서 가져온 추가 옵션</h3>
       <div id="inquiry-quote-details" aria-live="polite"></div>
     </section>
-    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="assets">자료 링크 (Google Drive)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="assets" type="url" placeholder="https://drive.google.com/" required></label>
+    <h2 class="inquiry-wide inquiry-section-heading" data-page-copy="optionalHeading">일정·참고 자료·연출 요청 (선택)</h2>
     <label><span data-page-copy="date">희망 마감일</span><input name="date" type="date"></label>
     <label class="inquiry-wide"><span data-page-copy="reference">참고 자료 링크</span><input name="reference" inputmode="url"></label>
     <label class="inquiry-wide"><span data-page-copy="details">희망 연출 사항</span><textarea name="details" rows="5" data-page-placeholder="detailsHint" placeholder="원하는 분위기, 장면, 영상 사용처 등을 적어 주세요."></textarea></label>
@@ -1104,8 +1123,8 @@ body {
     </label>
     <label class="inquiry-wide" id="credit-text-row" hidden><span data-page-copy="creditText">영상에 표시할 크레딧 문구</span><input type="text" name="creditText" data-page-placeholder="creditHint" placeholder="표기할 이름과 역할을 입력해 주세요." disabled></label>
     <div class="inquiry-wide inquiry-actions">
-      <button type="submit" class="commerce-action inquiry-complete" aria-disabled="true" aria-describedby="inquiry-validation" data-page-copy="complete">작성완료</button>
-      <div class="inquiry-validation" id="inquiry-validation" aria-live="polite"></div>
+      <button type="submit" class="commerce-action inquiry-complete" data-page-copy="complete">문의 양식 만들기</button>
+      <p class="inquiry-validation" id="inquiry-validation" role="status" hidden></p>
     </div>
   </form>
   <aside class="contact-faq" aria-labelledby="contact-faq-title">
@@ -1115,18 +1134,9 @@ body {
     </dl>
     <h2 id="contact-faq-title" data-page-copy="faq">자주 묻는 질문</h2>
     <div id="contact-faq-items"></div>
-    <section class="contact-terms" aria-labelledby="contact-terms-heading">
-      <h2 id="contact-terms-heading">이용약관</h2>
-      <div id="contact-terms-scroll" class="contact-terms-scroll" role="region" aria-labelledby="contact-terms-heading" tabindex="0"></div>
-    </section>
   </aside>
   </div>
 
-  <dialog class="quote-dialog inquiry-dialog inquiry-error-dialog" id="inquiry-error-dialog" aria-labelledby="inquiry-error-title">
-    <h2 id="inquiry-error-title" data-page-copy="validationTitle">신청양식을 확인해 주세요</h2>
-    <ul id="inquiry-error-list"></ul>
-    <form method="dialog"><button type="submit" class="commerce-action" data-page-copy="closeDialog" autofocus>닫기</button></form>
-  </dialog>
   <dialog class="quote-dialog inquiry-dialog" id="inquiry-complete-dialog" aria-labelledby="inquiry-complete-title">
     <h2 id="inquiry-complete-title" data-page-copy="orderNotice">이 사이트는 주문 및 결제 기능을 지원하지 않습니다</h2>
     <p data-page-copy="sendNotice">작성하신 양식은 아래 방법으로 전달 부탁드립니다.</p>
@@ -1145,7 +1155,7 @@ body {
     </div>
     <p class="reply-note" data-page-copy="replyTime">※24시간 이내 회신 예정입니다.</p>
     <label class="inquiry-dialog-draft"><span id="inquiry-draft-status" role="status" data-page-copy="selectDraft">작성한 양식을 선택해 복사할 수 있습니다.</span><textarea id="inquiry-message" rows="5" readonly></textarea></label>
-    <form method="dialog" class="inquiry-dialog-actions"><button type="button" class="commerce-action" id="inquiry-copy-draft" data-page-copy="copyDraft">복사</button><button type="submit" class="commerce-action secondary" data-page-copy="closeDialog" autofocus>닫기</button></form>
+    <form method="dialog" class="inquiry-dialog-actions"><button type="button" class="commerce-action" id="inquiry-copy-draft" data-page-copy="copyDraft">양식 복사</button><button type="submit" class="commerce-action secondary" data-page-copy="closeDialog" autofocus>닫기</button></form>
   </dialog>
 </main>
 <footer class="site-footer">
@@ -1781,6 +1791,11 @@ const inquiry = document.getElementById('inquiry-form');
 const inquiryService = document.getElementById('inquiry-service');
 const inquiryMessage = document.getElementById('inquiry-message');
 const commerceStrings = {
+  stepTwo:["フォームをコピーして、ご利用の窓口からお送りください。","Copy the form and send it using one of the listed contact channels."],
+  stepOne:["必要事項を記入してフォームを作成します。","Enter the required details to create your inquiry."],
+  optionalHeading:["納期・参考資料・演出の希望（任意）","Deadline, references, and direction (optional)"],
+  requiredNote:["* 印の項目は必須です。","Fields marked * are required."],
+  requiredHeading:["必須情報","Required information"],
   recommended:['おすすめ','Recommended'],
   originalPrice:['開始料金・企画ごとにお見積もり','Starting rate · Quoted per project'],
   originalBody:['オリジナル楽曲の世界観と物語を映像にします。','We bring your original song’s world and story to the screen.'],
@@ -1796,17 +1811,17 @@ const commerceStrings = {
   validationTitle:['申込フォームをご確認ください','Check your inquiry form'],
   directPayment:['韓国ウォンまたは韓国の銀行口座でお支払いが可能な場合','If you can pay in Korean won or through a South Korean bank account'],
   artmugPayment:['韓国ウォンまたは韓国の銀行口座でお支払いができない場合','If you cannot pay in Korean won or through a South Korean bank account'],
-  complete:['記入完了','Complete form'], faq:['よくある質問','Frequently asked questions'],
+  complete:["問い合わせフォームを作成","Create inquiry form"], faq:['よくある質問','Frequently asked questions'],
   orderNotice:['当サイトでは注文や決済を受け付けておりません','This site does not accept orders or payments'],
   sendNotice:['ご記入のフォームを以下の方法でお送りください。','Please send your completed form using one of the options below.'],
   replyTime:['※24時間以内に返信予定です。','We expect to reply within 24 hours.'],
-  copyDraft:['コピー','Copy'],
+  copyDraft:["フォームをコピー","Copy inquiry form"],
   selectDraft:['記入済みのフォームを選択してコピーできます。','You can select and copy your completed form.'],
   closeDialog:['閉じる','Close'],
   formTitle:['申込フォーム','Project inquiry form'],
-  channel:['アップロード先チャンネル（リンク）','Upload channel link'],
-  song:['原曲リンク（YouTubeなど）','Original song link (YouTube, etc.)'],
-  assets:['素材リンク（Google Drive）','Asset link (Google Drive)'],
+  channel:["アップロード先のチャンネル名またはリンク","Upload channel name or link"],
+  song:["原曲名またはリンク","Original song title or link"],
+  assets:["素材のリンクまたは準備状況","Asset links or preparation status"],
   subtitle:['字幕言語','Subtitle language'],
   selectOption:['選択','Select'],
   subtitleKo:['韓国語','Korean'], subtitleJa:['日本語','Japanese'], subtitleEn:['英語','English'],
@@ -1825,35 +1840,21 @@ const contactMessages = {
   en:{creditHint:'Enter the name and role to show in the video.',nameHint:'Enter your name or creator name.',detailsHint:'Tell us about the mood, scenes, and how you plan to use the video.',subject:'STUDIO DW production inquiry',copied:'Inquiry copied. Paste it into an email or Discord message to send it.',opened:'Review the draft in your email app and send it from there.'}
 };
 //수정: 수정 요금이나 작업 정책이 바뀌면 이 이용약관의 ko·ja·en 문구를 함께 검토합니다.//
-const contactTerms = {"ko":{"title":"이용약관","body":"[용역 제공과 저작권리]\n모든 주문 건에 대하여 Studio DW는 작업에 필요한 인력을 제공하는 것으로, 모든 작업물에 대한 저작권은 Studio DW에 귀속됩니다. 수령 완료한 작업물의 편집권 및 저작권 양도는 제공되지 않으며, 별도 라이선스 구매 시에만 해당 권리가 이전됩니다.\n\n[표기 의무]\n작업물을 온라인에 업로드할 경우, Studio DW를 명시해야 합니다. 이를 이행하지 않을 경우, Studio DW는 사용 중지 요청 및 손해배상 청구(최대 주문 체결 금액의 10배) 등의 법적 조치를 취할 수 있습니다.\n\n[작업물 사용 제한 (방송용)]\nStudio DW에서 제공한 방송용 PV 영상은 [수익창출이 되지 않는 형태의 온라인 업로드(X(구 twitter)제외) / 1회성 라이브스트리밍] 용도로만 사용 가능합니다. 그 외 기타용도로 사용하고자 할 경우 사전 협의가 필요합니다.\n\n[수익 창출 라이선스]\n수익 창출 목적의 활용 [컨텐츠 또는 리액션 영상 등의 활용 등 2차 소비 / Super Thanks 및 후원 기능 / 지속적 스트리밍 / 오프라인 상영 등] 에는 반드시 수익 창출 라이선스가 필요합니다.\n\n[비허가된 수정 및 사용 금지(공통)]\n사전 협의 없이 작업물을 2차 가공, 협의 내용외 사용 적발시 무단 사용 및 저작권리 침해로 간주하며, Studio DW는 사용 중지 요청 및 손해배상 청구(최대 주문 체결 금액의 10배) 등의 법적 조치를 취할 수 있습니다.\n\n[실적 활용 권한]\n모든 작업물은 게시물 업로드 및 삭제 여부와 관계없이 Studio DW의 실적 증명 목적으로 사용될 수 있습니다.\n\n[제3자 및 작가 동의 간주]\nStudio DW는 영상 작업 시 진행하는 보정 및 완성된 작업물의 실적 증명 자료 활용에 대하여, 작업물에 포함된 자료를 작업한 일러스트/음원 작가의 동의를 받은 것으로 간주합니다.\n\n[주문단계 절차 준수]\nStudio DW는 상호 권익 보호와 행정업무 효율화를 위하여 \"신청양식\" 작성 시스템을 도입하고 있습니다. Studio DW는 \"신청양식\"없이 진행하는 문의 및 주문에 대한 작업 문의는 무대응 또는 반려할 수 있습니다.\n\n[예약 및 환불]\n본 페이지를 통해 진행되는 모든 주문 건은 작업 일정에 따라 예약을 진행할 수 있습니다. 예약은 주문 및 입금이 모두 완료된 주문건에 한하여 진행되며, 영상 작업에 필요한 자료가 준비되지 않은 상태에서 예약을 진행할 경우 의뢰자는 Studio DW가 안내하는 작업 시작일 이전까지 영상 작업에 필요한 모든 자료를 전달해야합니다. 작업시작일 당일까지 자료전달이 진행되지 않을 경우 ①작업순번 최후순위 배정 ②위약금(전체견적의 10%) 등 불이익이 있을 수 있습니다. 또한 예약 이후 단순 변심 또는 일정 변동 등의 사유로 예약을 취소 및 환불을 신청할 경우 위약금(전체금액의 10%)를 제외한 금액만 환불 가능합니다.\n\n[수정 및 피드백 조건]\n① 스탠다드/디자인세트 : 오탈자 또는 작업 간 실수로 발생한 문제 외에는 피드백 없이 진행합니다.\n② 프리미엄/시그니처 : 오탈자 또는 작업 간 실수로 발생한 문제 외에 1회 무료 수정이 가능하며, 이후 수정 작업은 회당 별도 요금이 부과됩니다. [프리미엄: 30,000KRW / 시그니처: 50,000KRW]\n③ 작업물 전달 이후 24시간 이내 피드백 전달, 또는 의사 전달이 진행되지 않으면 '수정사항 없음'으로 간주합니다.\n\n[음원(오디오파일)]\n오디오 파일 변경은 보컬 싱크에 변동이 없는 경우에 한해 1회 무료 제공됩니다. 보컬 싱크 변동으로 인한 수정요청은 무료 피드백 횟수에 포함되지 않습니다. Mix 작업이 완료되지 않아 원곡 음원으로 작업을 희망하시는 경우 원곡음원을 전달해주셔야 합니다.\n\n[PV 영상 규정]\n① 커버곡 PV 영상은 보컬 1인을 기준으로 제작되며, 추가 인원이 필요한 경우 별도 옵션 추가가 필요합니다.\n② 기본제공 타임라인은 오디오 파일 기준 3분 30초로, 초과시 별도 옵션추가가 필요합니다.\n③ 배경이 없는 인물 단일 일러스트의 경우 2D/3D 배경 추가 옵션이 견적에 포함될 수 있습니다. (기본 컴포시팅 외 배경)\n\n[마감 기한]\n타입별 마감 기한은 평균 작업 기간 기준이며, 작업 난이도 또는 일정에 따라 1-2일의 지연이 발생할 수 있습니다. 최초 피드백 진행 시 마감 기간이 초과될 수 있으며, 주문 또는 피드백 과정에서 전달 누락 또는 작성하지 않은 요청으로 인한 수정 요청은 작업 진행도에 따라 반려될 수 있습니다.\n\n[유사 작업물 구성]\n유사한 곡 또는 비슷한 구성의 작업물은 연출 및 디자인이 비슷할 수 있습니다. 음원의 동일 구간에 대한 별도의 연출 작업은 진행하지 않습니다.\n\n[작업물 전달 보관 기한]\n모든 작업물의 보관 기한은 수령완료 처리 이후 30일입니다. 납품 당시 생성된 링크는 30일이 지난 후에 삭제되며, 완성된 작업물은 상시 백업해두고 있으나 프로젝트 파일은 삭제 또는 작업 불가 상태일 수 있습니다.\n\n[책임 한계]\n모든 주문 건에 대해 본 안내문을 충분히 숙지하고 동의한 것으로 간주되며, 이를 확인하지 않아 발생하는 문제에 대해서는 Studio DW는 일절 책임지지 않습니다."},"ja":{"title":"利用規約","body":"【用役の提供と著作権】\nすべての注文において、Studio DWは制作に必要な作業人員を提供するものであり、すべての制作物の著作権はStudio DWに帰属します。納品済み制作物の編集権および著作権の譲渡は行われず、別途ライセンスを購入した場合に限り、該当する権利が移転されます。\n\n【クレジット表記義務】\n制作物をオンラインにアップロードする場合は、Studio DWを明記する必要があります。これを履行しない場合、Studio DWは使用停止の要請および損害賠償請求（注文締結金額の最大10倍）等の法的措置を取ることがあります。\n\n【制作物の使用制限（配信用）】\nStudio DWが提供する配信用PV動画は、【収益化されない形式でのオンラインアップロード（X（旧Twitter）を除く）／1回限りのライブストリーミング】の用途にのみ使用できます。その他の用途で使用する場合は、事前の協議が必要です。\n\n【収益化ライセンス】\n収益化を目的とした利用【コンテンツまたはリアクション動画等の二次利用／Super Thanksおよび投げ銭機能／継続的なストリーミング／オフライン上映等】には、必ず収益化ライセンスが必要です。\n\n【無許可の改変および使用禁止（共通）】\n事前協議なしに制作物を二次加工した場合、または協議内容以外の用途で使用したことが確認された場合、無断使用および著作権侵害とみなし、Studio DWは使用停止の要請および損害賠償請求（注文締結金額の最大10倍）等の法的措置を取ることがあります。\n\n【実績利用権】\nすべての制作物は、投稿のアップロードおよび削除の有無にかかわらず、Studio DWの実績証明を目的として使用される場合があります。\n\n【第三者および作家の同意について】\nStudio DWは、動画制作時に行う補正および完成した制作物の実績証明資料としての利用について、制作物に含まれる素材を制作したイラスト／音源作家から同意を得ているものとみなします。\n\n【注文手続きの遵守】\nStudio DWは、双方の権益保護および事務業務の効率化のため、「申込フォーム」作成システムを導入しています。Studio DWは、「申込フォーム」なしで行われる問い合わせおよび注文に関する制作依頼について、対応しない、またはお断りする場合があります。\n\n【予約および返金】\n本ページを通じて行われるすべての注文は、制作スケジュールに応じて予約を行うことができます。予約は注文および入金がともに完了した注文に限り確定されます。動画制作に必要な素材が準備されていない状態で予約する場合、依頼者はStudio DWが案内する制作開始日までに、動画制作に必要なすべての素材を提出する必要があります。制作開始日当日までに素材が提出されない場合、①制作順を最後尾に変更 ②違約金（見積総額の10%）等の不利益が生じる場合があります。また、予約後に単なる気持ちの変化やスケジュール変更等を理由として予約のキャンセル・返金を申請する場合、違約金（総額の10%）を差し引いた金額のみ返金可能です。\n\n【修正およびフィードバック条件】\n① スタンダード／デザインセット：誤字脱字または制作上のミスによる問題を除き、フィードバックなしで進行します。\n② プレミアム／シグネチャー：誤字脱字または制作上のミスによる問題を除き、1回の無料修正が可能です。その後の修正作業には1回ごとに別途料金が発生します。【プレミアム：30,000 KRW／シグネチャー：50,000 KRW】\n③ 制作物の納品後24時間以内にフィードバックの提出、または意思表示がない場合、「修正事項なし」とみなします。\n\n【音源（オーディオファイル）】\nオーディオファイルの変更は、ボーカル同期に変動がない場合に限り1回無料で対応します。ボーカル同期の変動による修正依頼は、無料フィードバック回数には含まれません。Mix作業が完了しておらず原曲音源での制作を希望する場合は、原曲音源を提出してください。\n\n【PV動画規定】\n① カバー曲PV動画はボーカル1名を基準として制作され、追加人数が必要な場合は別途オプションの追加が必要です。\n② 基本提供タイムラインはオーディオファイル基準3分30秒で、超過する場合は別途オプションの追加が必要です。\n③ 背景のない人物単体イラストの場合、2D／3D背景の追加オプションが見積に含まれる場合があります。（基本コンポジット以外の背景）\n\n【納期】\n各タイプの納期は平均制作期間を基準としており、制作難易度またはスケジュールにより1～2日の遅延が発生する場合があります。初回フィードバックの進行により納期を超過する場合があり、注文またはフィードバックの過程で伝達漏れや記載されていない要望による修正依頼は、制作進行度に応じてお断りする場合があります。\n\n【類似制作物の構成】\n類似した楽曲または似た構成の制作物は、演出およびデザインが似る場合があります。同一音源の同一区間に対する個別の演出作業は行いません。\n\n【制作物の保管期間】\nすべての制作物の保管期間は、受領完了処理後30日です。納品時に生成されたリンクは30日経過後に削除されます。完成した制作物は常時バックアップしていますが、プロジェクトファイルは削除または作業不能な状態になっている場合があります。\n\n【責任の限界】\nすべての注文について、本案内文を十分に確認し同意したものとみなします。本案内を確認しなかったことによって発生した問題について、Studio DWは一切責任を負いません。"},"en":{"title":"Terms of Service","body":"[Service Provision & Copyright]\nFor every order, Studio DW provides the personnel required for production, and all copyrights to all deliverables belong to Studio DW. Editing rights and copyright transfer for completed deliverables are not provided; the applicable rights are transferred only when a separate license is purchased.\n\n[Credit Attribution]\nWhen uploading any deliverable online, Studio DW must be clearly credited. If this requirement is not followed, Studio DW may request that use be stopped and may take legal action, including a claim for damages of up to 10 times the contracted order amount.\n\n[Restrictions on Use of Deliverables (Broadcasting)]\nPV videos provided by Studio DW for broadcasting may only be used for [online uploads in a non-monetized form (excluding X, formerly Twitter) / one-time live streaming]. Any other use requires prior consultation.\n\n[Monetization License]\nA monetization license is mandatory for monetized use, including [secondary use such as content or reaction videos / Super Thanks and donation features / continuous streaming / offline screenings].\n\n[Unauthorized Modification & Use Prohibited (Common)]\nIf a deliverable is modified without prior consultation, or is used for purposes outside the agreed scope, it will be regarded as unauthorized use and copyright infringement. Studio DW may request that use be stopped and may take legal action, including a claim for damages of up to 10 times the contracted order amount.\n\n[Portfolio Usage Rights]\nAll deliverables may be used as Studio DW portfolio proof regardless of whether the related post has been uploaded or deleted.\n\n[Deemed Consent of Third Parties & Creators]\nFor color correction and other adjustments performed during video production, and for use of completed deliverables as portfolio proof, Studio DW considers consent from the illustrators/audio creators whose materials are included in the deliverables to have been obtained.\n\n[Required Order Procedure]\nStudio DW operates an order-form system to protect the interests of both parties and improve administrative efficiency. Studio DW may decline or not respond to production inquiries and orders made without completing the official order form.\n\n[Booking & Refunds]\nAll orders made through this page may be booked according to the production schedule. A booking is confirmed only after both the order and payment are completed. If a booking is made before all required production materials are ready, the client must submit all materials required for the video before the production start date specified by Studio DW. If materials are not submitted by the production start date, the client may be subject to ① being moved to the end of the production queue and ② a penalty fee of 10% of the total estimate. If the client requests cancellation/refund after booking due to a change of mind or schedule change, only the amount remaining after a 10% penalty is refundable.\n\n[Revision & Feedback Conditions]\n① Standard / Design Set: No feedback-based revisions are provided except for typos or problems caused by production errors.\n② Premium / Signature: One free revision is available except for typos or production errors; additional revisions are charged separately per round. [Premium: 30,000 KRW / Signature: 50,000 KRW]\n③ If feedback or a response is not provided within 24 hours after delivery, it will be considered that there are no revisions.\n\n[Audio Files]\nOne audio-file change is provided free of charge only when there is no change to vocal sync. Revision requests caused by changes in vocal sync are not counted toward the free feedback allowance. If mixing is not yet complete and the client wants production using the original song audio, the original audio file must be provided.\n\n[PV Video Rules]\n① Cover-song PV videos are produced based on one vocalist; additional people require a separate option.\n② The standard included timeline is 3 minutes 30 seconds based on the audio file; durations beyond this require an additional option.\n③ For a single-person illustration without a background, a 2D/3D background add-on may be included in the estimate. (Background beyond the basic compositing setup.)\n\n[Deadline]\nThe stated deadline for each tier is based on the average production period, and a delay of 1–2 days may occur depending on production difficulty or scheduling. The first feedback round may cause the deadline to be exceeded, and revision requests caused by omitted information or requests that were not stated during the order or feedback process may be declined depending on production progress.\n\n[Similar Deliverable Composition]\nDeliverables for similar songs or similar compositions may have similar direction and design. Separate direction work will not be performed for the same section of the same audio track.\n\n[Deliverable Storage Period]\nAll deliverables are retained for 30 days after the order is marked as received. Links generated at delivery are deleted after 30 days. Completed deliverables are continuously backed up, but project files may be deleted or may no longer be available for editing.\n\n[Limitation of Liability]\nFor every order, the client is deemed to have sufficiently reviewed and agreed to this notice. Studio DW bears no responsibility for problems arising from failure to review this notice."}};
 
-function renderContactTerms(locale) {
-  const terms=contactTerms[locale];
-  const heading=document.getElementById('contact-terms-heading');
-  const scroll=document.getElementById('contact-terms-scroll');
-  heading.textContent=terms.title;
-  scroll.innerHTML=terms.body.split(/\r?\n\r?\n/).map(clause=>{
-    const lines=clause.split(/\r?\n/);
-    const titled=lines.length>1 && /^(?:\[.+\]|【.+】)$/.test(lines[0]);
-    if (!titled) return '<p>'+safeText(clause)+'</p>';
-    return '<section><h3>'+safeText(lines[0].slice(1,-1))+'</h3><p>'+safeText(lines.slice(1).join('\n'))+'</p></section>';
-  }).join('');
-  scroll.scrollTop=0;
-}
 
 const faqContent = {
   "ko": [
     [
       "자료 준비중인데 예약 가능한가요?",
-      "자료 준비중에도 주문 및 입금절차가 완료되면 예약은 가능합니다. 단, 협의된 자료 준비 완료일 초과, 단순 변심, 작업일정 변경 등의 사유로 주문 취소 시 위약금 10%를 제외한 90% 금액만 환불 가능합니다."
+      "자료 준비 중에도 예약을 문의하실 수 있습니다. 예약 가능 여부와 결제·취소 조건은 이메일로 개별 협의합니다."
     ],
     [
       "추가 수정은 불가능한가요?",
       "포함된 수정 횟수와 추가 수정 비용은 제작 타입과 작업 범위에 따라 견적 및 문의 단계에서 안내합니다."
     ],
     [
-      "약관 외 내용으로 계약을 진행하고 싶습니다.",
-      "계약서 작성 및 서명 등 작업이 필요하므로, 이메일 또는 디스코드를 통해 연락 부탁드립니다."
+      "프로젝트별 계약 조건은 어떻게 협의하나요?",
+      "사용 범위, 수정, 일정 등 프로젝트별 계약 조건은 studiodwofficial@gmail.com으로 문의해 주세요."
     ],
     [
       "이 페이지에서 바로 주문할 수 있나요?",
@@ -1863,15 +1864,15 @@ const faqContent = {
   "ja": [
     [
       "素材準備中でも予約できますか？",
-      "素材準備中でも注文および入金手続きが完了すれば予約可能です。ただし、合意した素材提出日の超過、お客様都合、制作スケジュール変更などによるキャンセルの場合、違約金10%を差し引いた90%のみ返金可能です。"
+      "素材の準備中でもご予約についてお問い合わせいただけます。空き状況、支払い、キャンセルの条件はメールで個別にご相談ください。"
     ],
     [
       "追加修正はできませんか？",
       "修正回数と追加修正料金は、制作プランと作業範囲に応じてご相談・お見積もり時にご案内します。"
     ],
     [
-      "利用規約以外の内容で契約したい場合は？",
-      "契約書の作成・署名などの手続きが必要となるため、メールまたはDiscordからお問い合わせください。"
+      "案件ごとの契約条件はどのように相談できますか？",
+      "利用範囲、修正、納期などの契約条件は studiodwofficial@gmail.com へご相談ください。"
     ],
     [
       "このページからそのまま注文できますか？",
@@ -1881,15 +1882,15 @@ const faqContent = {
   "en": [
     [
       "Can I book a slot while preparing my assets?",
-      "Yes. A slot can be reserved once the order and payment are completed. If the order is cancelled because the agreed asset deadline is missed, due to a change of mind, or because of schedule changes, only 90% is refundable after a 10% penalty."
+      "You can ask about booking while preparing your assets. We discuss availability, payment, and cancellation terms by email for each project."
     ],
     [
       "Are additional revisions available?",
       "Included revisions and any additional fees depend on the production tier and scope. We confirm them during the quote."
     ],
     [
-      "Can I make an agreement outside the standard terms?",
-      "A separate agreement and signature may be required. Please contact Studio DW by email or Discord for consultation."
+      "How do I discuss the terms for my project?",
+      "Email studiodwofficial@gmail.com to discuss usage rights, revisions, delivery dates, and other project terms."
     ],
     [
       "Can I place an order directly on this page?",
@@ -1900,6 +1901,7 @@ const faqContent = {
 const pageTexts = [...document.querySelectorAll('[data-page-copy]')].map(node => ({node,original:node.textContent}));
 function translateCommerce(locale) {
   const copy=contactMessages[locale];
+  resetCopyFeedback();
   const translationIndex=locale === 'ja' ? 0 : 1;
   pageTexts.forEach(({node,original}) => {
     node.textContent=locale === 'ko' ? original : commerceStrings[node.dataset.pageCopy][translationIndex];
@@ -1908,7 +1910,6 @@ function translateCommerce(locale) {
     field.placeholder=copy[field.dataset.pagePlaceholder];
   });
   renderInquiryFaq(locale);
-  renderContactTerms(locale);
   renderQuoteCalculator();
   syncInquiryValidity();
 }
@@ -1927,10 +1928,9 @@ creditSelect.addEventListener('change',syncCreditField);
 window.addEventListener('pageshow',syncCreditField);
 syncCreditField();
 
-const inquirySubmit=inquiry.querySelector('.inquiry-complete');
 const validationHint=document.getElementById('inquiry-validation');
-const inquiryErrorDialog=document.getElementById('inquiry-error-dialog');
-const inquiryErrorList=document.getElementById('inquiry-error-list');
+let attemptedInquiry = false;
+const fieldErrors = new Map();
 const validationCopy={
   ko:{
     summary:'작성완료 전에 다음 항목을 확인해 주세요.',
@@ -1968,40 +1968,58 @@ function collectInquiryIssues() {
   }
   return issues;
 }
-function inquiryIssueItems(issues) {
-  return issues.map(({label,reason})=>'<li><strong>'+safeText(label)+'</strong><span>'+safeText(reason)+'</span></li>').join('');
-}
 function syncInquiryValidity(issues=collectInquiryIssues()) {
-  const valid=issues.length===0;
-  //수정: The submit action is blocked while invalid, but the control can still explain the errors.//
-  inquirySubmit.setAttribute('aria-disabled',String(!valid));
-  validationHint.hidden=valid;
-  const message=valid?'':'<p>'+validationCopy[homeLocale].summary+'</p><ul>'+inquiryIssueItems(issues)+'</ul>';
-  if (validationHint.innerHTML!==message) validationHint.innerHTML=message;
-  if (inquiryErrorDialog.open) inquiryErrorList.innerHTML=inquiryIssueItems(issues);
-  return valid;
+  if (!attemptedInquiry) return issues.length === 0;
+  const activeIssues = new Map(issues.map(({field, reason}) => [field, reason]));
+  for (const [field, error] of fieldErrors) {
+    if (activeIssues.has(field)) continue;
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+    error.remove();
+    fieldErrors.delete(field);
+  }
+  for (const [field, reason] of activeIssues) {
+    let error = fieldErrors.get(field);
+    if (!error) {
+      error = document.createElement('span');
+      error.className = 'inquiry-field-error';
+      error.id = 'inquiry-error-' + field.name;
+      field.after(error);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+      fieldErrors.set(field, error);
+    }
+    if (error.textContent !== reason) error.textContent = reason;
+  }
+  validationHint.hidden = issues.length === 0;
+  const message = issues.length ? validationCopy[homeLocale].summary : '';
+  if (validationHint.textContent !== message) validationHint.textContent = message;
+  return issues.length === 0;
 }
 function refreshInquiryValidity() { syncInquiryValidity(); }
 inquiry.addEventListener('input',refreshInquiryValidity);
 inquiry.addEventListener('change',refreshInquiryValidity);
 window.addEventListener('pageshow',refreshInquiryValidity);
-inquiryErrorDialog.addEventListener('close',()=>{
-  if (!document.getElementById('contact-page').hidden) collectInquiryIssues()[0]?.field.focus();
-});
-syncInquiryValidity();
 
 function draftInquiry() {
   const fields=new FormData(inquiry);
   const service=fields.get('service');
   const rows=[];
+  const addRow = (label, value) => {
+    const number = String.fromCodePoint(0x2474 + rows.length);
+    rows.push(number + " " + label + "\n\n" + value);
+  };
   for (const key of ['name','channel','song','service','subtitle','assets','date','reference','details','credits','creditText']) {
     let value=key==='credits' ? inquiryLabel(creditSelect.checked?'creditsYes':'creditsNo') : fields.get(key)?.trim();
-    if (!value) continue;
+    if (key === 'creditText' && !creditSelect.checked) continue;
     const field=inquiry.elements.namedItem(key);
-    if (field instanceof HTMLSelectElement) value=field.selectedOptions[0].textContent;
-    rows.push(inquiryLabel(key)+' / '+value);
+    if (value && field instanceof HTMLSelectElement) value=field.selectedOptions[0].textContent;
+    addRow(inquiryLabel(key), value ? '- ' + value : '-');
   }
-  if (hasInquiryQuote(service)) rows.push(quoteTransferText());
+  if (hasInquiryQuote(service)) {
+    const label = {ko:'견적 구성', ja:'見積もり内容', en:'Estimate details'}[homeLocale];
+    addRow(label, quoteTransferText().split('\n').map(line => '- ' + line).join('\n'));
+  }
   return rows.join('\n\n');
 }
 
@@ -2018,25 +2036,52 @@ const copySuccess={
   en:'Your completed form has been copied.'
 };
 let inquirySubmission=0;
+const copyButton = document.getElementById('inquiry-copy-draft');
+let copyFeedbackTimer;
+let copyPressAnimation;
+function resetCopyFeedback() {
+  clearTimeout(copyFeedbackTimer);
+  copyButton.removeAttribute('data-copied');
+  copyButton.textContent = homeLocale === 'ko' ? '양식 복사' : commerceStrings.copyDraft[homeLocale === 'ja' ? 0 : 1];
+}
+inquiryDialog.addEventListener('close', resetCopyFeedback);
 async function copyInquiryDraft(selectOnFailure=false) {
   const submission=inquirySubmission;
   try {
     await navigator.clipboard.writeText(inquiryMessage.value);
-    if (submission===inquirySubmission && inquiryDialog.open) inquiryDraftStatus.textContent=copySuccess[homeLocale];
+    if (submission !== inquirySubmission || !inquiryDialog.open) return;
+    inquiryDraftStatus.textContent = copySuccess[homeLocale];
+    if (selectOnFailure) {
+      copyButton.setAttribute('data-copied', '');
+      copyButton.textContent = {ko:'✓ 복사 완료', ja:'✓ コピーしました', en:'✓ Copied'}[homeLocale];
+      copyFeedbackTimer = setTimeout(resetCopyFeedback, 2000);
+    }
   } catch {
-    if (selectOnFailure && submission===inquirySubmission && inquiryDialog.open) {
+    if (submission !== inquirySubmission || !inquiryDialog.open) return;
+    if (homeLocale === 'ko') inquiryDraftStatus.textContent = '자동으로 복사할 수 없습니다. 아래 양식을 직접 복사해 주세요.';
+    if (selectOnFailure) {
       inquiryMessage.focus();
       inquiryMessage.select();
     }
   }
 }
-document.getElementById('inquiry-copy-draft').addEventListener('click', () => copyInquiryDraft(true));
+copyButton.addEventListener('click', () => {
+  resetCopyFeedback();
+  if (!motionPreference.matches && copyButton.animate) {
+    copyPressAnimation?.cancel();
+    copyPressAnimation = copyButton.animate(
+      [{transform:'scale(.97)'}, {transform:'scale(1)'}],
+      {duration:200, easing:'ease-out'}
+    );
+  }
+  copyInquiryDraft(true);
+});
 inquiry.addEventListener('submit', event => {
   event.preventDefault();
+  attemptedInquiry = true;
   const issues=collectInquiryIssues();
   if (!syncInquiryValidity(issues)) {
-    inquiryErrorList.innerHTML=inquiryIssueItems(issues);
-    if (!inquiryErrorDialog.open) inquiryErrorDialog.showModal();
+    issues[0].field.focus();
     return;
   }
   inquirySubmission++;
@@ -2200,6 +2245,8 @@ function renderQuoteCalculator() {
   }).join('');
   const addons=Object.entries(quoteAddons).map(([key,[label,rate]])=>workRow(key,copy[label],rate,switchControl(key),key==='live2d')).join('');
   calculator.innerHTML='<p class="eyebrow">'+copy.eyebrow+'</p><h2 id="quote-heading">'+safeText(copy.title)+'</h2><p class="quote-lead">'+safeText(copy.lead)+'</p>'+
+    '<div class="quote-compact"><div><span>'+safeText(copy.estimate)+'</span><strong id="quote-compact-total"></strong></div>'+
+    '<a href="#quote-summary-panel" id="quote-summary-jump">'+({ko:'견적 내역 보기 ↓',ja:'見積もり明細を見る ↓',en:'View estimate details ↓'}[homeLocale])+'</a></div>'+
     '<div class="quote-layout"><div class="quote-fields"><div class="quote-selected"><span>'+safeText(copy.package)+'</span><strong>'+q.tier.toUpperCase()+'</strong></div>'+
     '<section class="quote-group quote-basics"><h3>'+labels.basics+'</h3><div class="quote-row">'+
     '<label class="quote-select-row"><span class="quote-option-copy"><strong>'+copy.vocalist+'</strong><small>'+safeText(copy.vocalistHint)+'</small></span><input type="number" inputmode="numeric" min="1" max="20" step="1" data-quote="vocalists" value="'+q.vocalists+'"></label>'+
@@ -2208,7 +2255,7 @@ function renderQuoteCalculator() {
     '<section class="quote-group"><h3>'+copy.additional+'</h3><div class="quote-row quote-addons">'+addons+'</div></section>'+
     '<section class="quote-group"><h3>'+copy.usage+'</h3><div class="quote-row quote-usage">'+checkbox('commercial',copy.license,q.tier==='original')+checkbox('rush',copy.rush)+
     '<label class="quote-select-row" id="quote-rush-row"'+(q.rush?'':' hidden')+'><span>'+labels.rushRate+'</span><select data-quote="multiplier"><option value="1.5"'+(q.multiplier===1.5?' selected':'')+'>×1.5</option><option value="2"'+(q.multiplier===2?' selected':'')+'>×2.0</option></select></label></div></section></div>'+
-    '<aside class="quote-summary"><p class="eyebrow">'+copy.estimate+'</p><p class="quote-total quote-number" id="quote-total" aria-live="polite"></p><p>'+copy.estimateNote+'</p>'+
+    '<aside class="quote-summary" id="quote-summary-panel" tabindex="-1" aria-labelledby="quote-summary-label"><p id="quote-summary-label" class="eyebrow">'+copy.estimate+'</p><p class="quote-total quote-number" id="quote-total" aria-live="polite"></p><p>'+copy.estimateNote+'</p><p class="quote-original-note" id="quote-original-note" hidden></p>'+
     '<section class="quote-review" aria-labelledby="quote-review-title"><h3 id="quote-review-title">'+labels.selected+'</h3>'+
     '<dl class="quote-review-settings" id="quote-review-settings"></dl><dl class="quote-review-lines" id="quote-review-lines"></dl>'+
     '<p id="quote-review-empty" hidden>'+labels.noAddons+'</p></section>'+
@@ -2220,7 +2267,17 @@ function renderQuoteCalculator() {
 function updateQuoteTotal() {
   const q=quoteOptions, copy=quoteCopy[homeLocale], labels=quoteUi[homeLocale];
   const result=buildQuote(q,copy,labels);
-  calculator.querySelector('#quote-total').textContent=quoteMoney(result.total);
+  const originalNote = {
+    ko:'오리지널의 최종 제작비와 수익화 조건은 상담에서 확정됩니다.',
+    ja:'Originalの最終料金と収益化条件はご相談時に確定します。',
+    en:'Final Original pricing and monetization terms are confirmed during consultation.'
+  };
+  const total = quoteMoney(result.total);
+  calculator.querySelector('#quote-total').textContent = total;
+  calculator.querySelector('#quote-compact-total').textContent = total;
+  const note = calculator.querySelector('#quote-original-note');
+  note.hidden = q.tier !== 'original';
+  note.textContent = originalNote[homeLocale];
   const reviewRow=(label,value)=>'<div><dt>'+safeText(label)+'</dt><dd>'+safeText(value)+'</dd></div>';
   calculator.querySelector('#quote-review-settings').innerHTML=
     reviewRow(copy.vocalist,String(q.vocalists))+reviewRow(copy.duration,durationLabel(q.duration));
@@ -2269,6 +2326,12 @@ calculator.addEventListener('input',event=>{
   updateQuoteTotal();
 });
 calculator.addEventListener('click',event=>{
+  if (event.target.closest('#quote-summary-jump')) {
+    event.preventDefault();
+    const summary = calculator.querySelector('#quote-summary-panel');
+    summary.focus({preventScroll:true});
+    summary.scrollIntoView({block:'start'});
+  }
   if(event.target.closest('#quote-to-contact')) {
     inquiryQuoteTier=quoteOptions.tier;
     inquiryQuote={...quoteOptions,background:{...quoteOptions.background}};
