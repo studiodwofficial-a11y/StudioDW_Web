@@ -921,34 +921,6 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .quote-fields input[role="switch"],.quote-fields input[role="switch"]::before { transition:none; }
 }
-.quote-compact { display:none; }
-.quote-summary:focus { outline:2px solid var(--accent); outline-offset:4px; }
-.quote-summary { scroll-margin-block:20px; }
-.quote-original-note { margin:0; color:var(--estimate-muted); font-size:13px; }
-.inquiry-steps { margin:0 0 18px; padding-inline-start:1.4em; color:var(--estimate-muted); line-height:1.7; font-size:13px; }
-#contact-page .inquiry-section-heading { margin:0; font-size:16px; }
-.inquiry-required-note { margin:0; color:var(--estimate-muted); font-size:12px; }
-.inquiry-section-heading small { color:var(--estimate-muted); font-size:12px; font-weight:400; }
-#contact-page .inquiry-form [aria-invalid="true"] { border-color:#ff9b91; scroll-margin-block:16px; }
-.inquiry-field-error { color:#ffb6ae; font-size:12px; line-height:1.5; }
-#inquiry-message { max-height:min(32svh,260px); overflow:auto; }
-@media(max-width:760px) {
-  .quote-compact {
-    display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px 16px;
-    padding:12px 14px; margin-bottom:14px; border:1px solid var(--estimate-border); border-radius:12px;
-  }
-  .quote-compact a { color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
-  .quote-compact strong { display:block; font-variant-numeric:tabular-nums; }
-}
-
-
-#inquiry-copy-draft { cursor:pointer; transition:transform 120ms ease, background-color 180ms ease; }
-#inquiry-copy-draft:active { transform:scale(.97); }
-#inquiry-copy-draft[data-copied] { background:#f2f2ed; border-color:#f2f2ed; }
-@media(prefers-reduced-motion:reduce) {
-  #inquiry-copy-draft { transition:none; }
-  #inquiry-copy-draft:active { transform:none; }
-}
 </style></head>
 <body id="top">
 
@@ -1093,23 +1065,19 @@ body {
   <p class="eyebrow">CONTACT</p>
   <h1 data-page-copy="formTitle">신청양식 작성기</h1>
   <p class="contact-intro" data-page-copy="contactIntro">프로젝트 정보를 적고, 이메일이나 Discord로 직접 보내 주세요.</p>
-  <ol class="inquiry-steps"><li data-page-copy="stepOne">필수 정보를 입력해 문의 양식을 만듭니다.</li><li data-page-copy="stepTwo">양식을 복사해 이용할 문의 채널로 보내 주세요.</li></ol>
   <div class="contact-layout">
   <form id="inquiry-form" class="inquiry-form" novalidate>
-    <h2 class="inquiry-wide inquiry-section-heading" data-page-copy="requiredHeading">필수 정보</h2>
-    <p class="inquiry-wide inquiry-required-note" data-page-copy="requiredNote">* 표시가 있는 항목은 필수입니다.</p>
 
     <label><span class="inquiry-label"><span data-page-copy="name">신청자명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="name" autocomplete="nickname" data-page-placeholder="nameHint" placeholder="신청자명 또는 활동명을 입력해주세요." required></label>
-    <label><span class="inquiry-label"><span data-page-copy="channel">업로드 채널 또는 채널명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="channel" type="text" inputmode="text" spellcheck="false" placeholder="채널명, @아이디 또는 채널 주소" required></label>
-    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="song">원곡 링크 또는 곡명</span><span class="required-mark" aria-hidden="true">*</span></span><input name="song" type="text" inputmode="text" spellcheck="false" placeholder="곡명 또는 youtu.be/…" required></label>
+    <label><span class="inquiry-label"><span data-page-copy="channel">업로드 채널 (링크)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="channel" type="url" placeholder="https://" required></label>
+    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="song">원곡 링크 (YouTube 등)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="song" type="url" placeholder="https://" required></label>
     <label><span class="inquiry-label"><span data-page-copy="service">신청 타입</span><span class="required-mark" aria-hidden="true">*</span></span><select id="inquiry-service" name="service" required><option value="" data-page-copy="selectOption">선택</option><option value="undecided" data-page-copy="undecided">상담 후 결정</option><option value="Standard">Standard</option><option value="Signature">Signature</option><option value="Original">Original</option></select></label>
     <label><span class="inquiry-label"><span data-page-copy="subtitle">자막 언어</span><span class="required-mark" aria-hidden="true">*</span></span><select name="subtitle" required><option value="" data-page-copy="selectOption">선택</option><option value="ko" data-page-copy="subtitleKo">한국어</option><option value="ja" data-page-copy="subtitleJa">일본어</option><option value="en" data-page-copy="subtitleEn">영어</option></select></label>
-    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="assets">자료 링크 또는 준비 상태</span><span class="required-mark" aria-hidden="true">*</span></span><input name="assets" type="text" inputmode="text" spellcheck="false" placeholder="자료 주소 또는 ‘준비 중’" required></label>
     <section class="inquiry-wide inquiry-quote" aria-labelledby="inquiry-quote-title">
       <h3 id="inquiry-quote-title">PRICE에서 가져온 추가 옵션</h3>
       <div id="inquiry-quote-details" aria-live="polite"></div>
     </section>
-    <h2 class="inquiry-wide inquiry-section-heading" data-page-copy="optionalHeading">일정·참고 자료·연출 요청 (선택)</h2>
+    <label class="inquiry-wide"><span class="inquiry-label"><span data-page-copy="assets">자료 링크 (Google Drive)</span><span class="required-mark" aria-hidden="true">*</span></span><input name="assets" type="url" placeholder="https://drive.google.com/" required></label>
     <label><span data-page-copy="date">희망 마감일</span><input name="date" type="date"></label>
     <label class="inquiry-wide"><span data-page-copy="reference">참고 자료 링크</span><input name="reference" inputmode="url"></label>
     <label class="inquiry-wide"><span data-page-copy="details">희망 연출 사항</span><textarea name="details" rows="5" data-page-placeholder="detailsHint" placeholder="원하는 분위기, 장면, 영상 사용처 등을 적어 주세요."></textarea></label>
@@ -1123,8 +1091,8 @@ body {
     </label>
     <label class="inquiry-wide" id="credit-text-row" hidden><span data-page-copy="creditText">영상에 표시할 크레딧 문구</span><input type="text" name="creditText" data-page-placeholder="creditHint" placeholder="표기할 이름과 역할을 입력해 주세요." disabled></label>
     <div class="inquiry-wide inquiry-actions">
-      <button type="submit" class="commerce-action inquiry-complete" data-page-copy="complete">문의 양식 만들기</button>
-      <p class="inquiry-validation" id="inquiry-validation" role="status" hidden></p>
+      <button type="submit" class="commerce-action inquiry-complete" aria-disabled="true" aria-describedby="inquiry-validation" data-page-copy="complete">작성완료</button>
+      <div class="inquiry-validation" id="inquiry-validation" aria-live="polite"></div>
     </div>
   </form>
   <aside class="contact-faq" aria-labelledby="contact-faq-title">
@@ -1137,6 +1105,11 @@ body {
   </aside>
   </div>
 
+  <dialog class="quote-dialog inquiry-dialog inquiry-error-dialog" id="inquiry-error-dialog" aria-labelledby="inquiry-error-title">
+    <h2 id="inquiry-error-title" data-page-copy="validationTitle">신청양식을 확인해 주세요</h2>
+    <ul id="inquiry-error-list"></ul>
+    <form method="dialog"><button type="submit" class="commerce-action" data-page-copy="closeDialog" autofocus>닫기</button></form>
+  </dialog>
   <dialog class="quote-dialog inquiry-dialog" id="inquiry-complete-dialog" aria-labelledby="inquiry-complete-title">
     <h2 id="inquiry-complete-title" data-page-copy="orderNotice">이 사이트는 주문 및 결제 기능을 지원하지 않습니다</h2>
     <p data-page-copy="sendNotice">작성하신 양식은 아래 방법으로 전달 부탁드립니다.</p>
@@ -1155,7 +1128,7 @@ body {
     </div>
     <p class="reply-note" data-page-copy="replyTime">※24시간 이내 회신 예정입니다.</p>
     <label class="inquiry-dialog-draft"><span id="inquiry-draft-status" role="status" data-page-copy="selectDraft">작성한 양식을 선택해 복사할 수 있습니다.</span><textarea id="inquiry-message" rows="5" readonly></textarea></label>
-    <form method="dialog" class="inquiry-dialog-actions"><button type="button" class="commerce-action" id="inquiry-copy-draft" data-page-copy="copyDraft">양식 복사</button><button type="submit" class="commerce-action secondary" data-page-copy="closeDialog" autofocus>닫기</button></form>
+    <form method="dialog" class="inquiry-dialog-actions"><button type="button" class="commerce-action" id="inquiry-copy-draft" data-page-copy="copyDraft">복사</button><button type="submit" class="commerce-action secondary" data-page-copy="closeDialog" autofocus>닫기</button></form>
   </dialog>
 </main>
 <footer class="site-footer">
@@ -1791,11 +1764,6 @@ const inquiry = document.getElementById('inquiry-form');
 const inquiryService = document.getElementById('inquiry-service');
 const inquiryMessage = document.getElementById('inquiry-message');
 const commerceStrings = {
-  stepTwo:["フォームをコピーして、ご利用の窓口からお送りください。","Copy the form and send it using one of the listed contact channels."],
-  stepOne:["必要事項を記入してフォームを作成します。","Enter the required details to create your inquiry."],
-  optionalHeading:["納期・参考資料・演出の希望（任意）","Deadline, references, and direction (optional)"],
-  requiredNote:["* 印の項目は必須です。","Fields marked * are required."],
-  requiredHeading:["必須情報","Required information"],
   recommended:['おすすめ','Recommended'],
   originalPrice:['開始料金・企画ごとにお見積もり','Starting rate · Quoted per project'],
   originalBody:['オリジナル楽曲の世界観と物語を映像にします。','We bring your original song’s world and story to the screen.'],
@@ -1811,17 +1779,17 @@ const commerceStrings = {
   validationTitle:['申込フォームをご確認ください','Check your inquiry form'],
   directPayment:['韓国ウォンまたは韓国の銀行口座でお支払いが可能な場合','If you can pay in Korean won or through a South Korean bank account'],
   artmugPayment:['韓国ウォンまたは韓国の銀行口座でお支払いができない場合','If you cannot pay in Korean won or through a South Korean bank account'],
-  complete:["問い合わせフォームを作成","Create inquiry form"], faq:['よくある質問','Frequently asked questions'],
+  complete:['記入完了','Complete form'], faq:['よくある質問','Frequently asked questions'],
   orderNotice:['当サイトでは注文や決済を受け付けておりません','This site does not accept orders or payments'],
   sendNotice:['ご記入のフォームを以下の方法でお送りください。','Please send your completed form using one of the options below.'],
   replyTime:['※24時間以内に返信予定です。','We expect to reply within 24 hours.'],
-  copyDraft:["フォームをコピー","Copy inquiry form"],
+  copyDraft:['コピー','Copy'],
   selectDraft:['記入済みのフォームを選択してコピーできます。','You can select and copy your completed form.'],
   closeDialog:['閉じる','Close'],
   formTitle:['申込フォーム','Project inquiry form'],
-  channel:["アップロード先のチャンネル名またはリンク","Upload channel name or link"],
-  song:["原曲名またはリンク","Original song title or link"],
-  assets:["素材のリンクまたは準備状況","Asset links or preparation status"],
+  channel:['アップロード先チャンネル（リンク）','Upload channel link'],
+  song:['原曲リンク（YouTubeなど）','Original song link (YouTube, etc.)'],
+  assets:['素材リンク（Google Drive）','Asset link (Google Drive)'],
   subtitle:['字幕言語','Subtitle language'],
   selectOption:['選択','Select'],
   subtitleKo:['韓国語','Korean'], subtitleJa:['日本語','Japanese'], subtitleEn:['英語','English'],
@@ -1839,22 +1807,20 @@ const contactMessages = {
   ja:{creditHint:'表示する名前と担当を入力してください。',nameHint:'お名前または活動名をご入力ください。',detailsHint:'ご希望の雰囲気、シーン、映像の用途などをお知らせください。',subject:'STUDIO DW 制作のご相談',copied:'内容をコピーしました。メールまたはDiscordに貼り付けて送信してください。',opened:'メールアプリで内容をご確認のうえ、送信してください。'},
   en:{creditHint:'Enter the name and role to show in the video.',nameHint:'Enter your name or creator name.',detailsHint:'Tell us about the mood, scenes, and how you plan to use the video.',subject:'STUDIO DW production inquiry',copied:'Inquiry copied. Paste it into an email or Discord message to send it.',opened:'Review the draft in your email app and send it from there.'}
 };
-//수정: 수정 요금이나 작업 정책이 바뀌면 이 이용약관의 ko·ja·en 문구를 함께 검토합니다.//
-
 
 const faqContent = {
   "ko": [
     [
       "자료 준비중인데 예약 가능한가요?",
-      "자료 준비 중에도 예약을 문의하실 수 있습니다. 예약 가능 여부와 결제·취소 조건은 이메일로 개별 협의합니다."
+      "자료 준비중에도 주문 및 입금절차가 완료되면 예약은 가능합니다. 단, 협의된 자료 준비 완료일 초과, 단순 변심, 작업일정 변경 등의 사유로 주문 취소 시 위약금 10%를 제외한 90% 금액만 환불 가능합니다."
     ],
     [
       "추가 수정은 불가능한가요?",
       "포함된 수정 횟수와 추가 수정 비용은 제작 타입과 작업 범위에 따라 견적 및 문의 단계에서 안내합니다."
     ],
     [
-      "프로젝트별 계약 조건은 어떻게 협의하나요?",
-      "사용 범위, 수정, 일정 등 프로젝트별 계약 조건은 studiodwofficial@gmail.com으로 문의해 주세요."
+      "약관 외 내용으로 계약을 진행하고 싶습니다.",
+      "계약서 작성 및 서명 등 작업이 필요하므로, 이메일 또는 디스코드를 통해 연락 부탁드립니다."
     ],
     [
       "이 페이지에서 바로 주문할 수 있나요?",
@@ -1864,15 +1830,15 @@ const faqContent = {
   "ja": [
     [
       "素材準備中でも予約できますか？",
-      "素材の準備中でもご予約についてお問い合わせいただけます。空き状況、支払い、キャンセルの条件はメールで個別にご相談ください。"
+      "素材準備中でも注文および入金手続きが完了すれば予約可能です。ただし、合意した素材提出日の超過、お客様都合、制作スケジュール変更などによるキャンセルの場合、違約金10%を差し引いた90%のみ返金可能です。"
     ],
     [
       "追加修正はできませんか？",
       "修正回数と追加修正料金は、制作プランと作業範囲に応じてご相談・お見積もり時にご案内します。"
     ],
     [
-      "案件ごとの契約条件はどのように相談できますか？",
-      "利用範囲、修正、納期などの契約条件は studiodwofficial@gmail.com へご相談ください。"
+      "利用規約以外の内容で契約したい場合は？",
+      "契約書の作成・署名などの手続きが必要となるため、メールまたはDiscordからお問い合わせください。"
     ],
     [
       "このページからそのまま注文できますか？",
@@ -1882,15 +1848,15 @@ const faqContent = {
   "en": [
     [
       "Can I book a slot while preparing my assets?",
-      "You can ask about booking while preparing your assets. We discuss availability, payment, and cancellation terms by email for each project."
+      "Yes. A slot can be reserved once the order and payment are completed. If the order is cancelled because the agreed asset deadline is missed, due to a change of mind, or because of schedule changes, only 90% is refundable after a 10% penalty."
     ],
     [
       "Are additional revisions available?",
       "Included revisions and any additional fees depend on the production tier and scope. We confirm them during the quote."
     ],
     [
-      "How do I discuss the terms for my project?",
-      "Email studiodwofficial@gmail.com to discuss usage rights, revisions, delivery dates, and other project terms."
+      "Can I make an agreement outside the standard terms?",
+      "A separate agreement and signature may be required. Please contact Studio DW by email or Discord for consultation."
     ],
     [
       "Can I place an order directly on this page?",
@@ -1901,7 +1867,6 @@ const faqContent = {
 const pageTexts = [...document.querySelectorAll('[data-page-copy]')].map(node => ({node,original:node.textContent}));
 function translateCommerce(locale) {
   const copy=contactMessages[locale];
-  resetCopyFeedback();
   const translationIndex=locale === 'ja' ? 0 : 1;
   pageTexts.forEach(({node,original}) => {
     node.textContent=locale === 'ko' ? original : commerceStrings[node.dataset.pageCopy][translationIndex];
@@ -1928,9 +1893,10 @@ creditSelect.addEventListener('change',syncCreditField);
 window.addEventListener('pageshow',syncCreditField);
 syncCreditField();
 
+const inquirySubmit=inquiry.querySelector('.inquiry-complete');
 const validationHint=document.getElementById('inquiry-validation');
-let attemptedInquiry = false;
-const fieldErrors = new Map();
+const inquiryErrorDialog=document.getElementById('inquiry-error-dialog');
+const inquiryErrorList=document.getElementById('inquiry-error-list');
 const validationCopy={
   ko:{
     summary:'작성완료 전에 다음 항목을 확인해 주세요.',
@@ -1968,58 +1934,40 @@ function collectInquiryIssues() {
   }
   return issues;
 }
+function inquiryIssueItems(issues) {
+  return issues.map(({label,reason})=>'<li><strong>'+safeText(label)+'</strong><span>'+safeText(reason)+'</span></li>').join('');
+}
 function syncInquiryValidity(issues=collectInquiryIssues()) {
-  if (!attemptedInquiry) return issues.length === 0;
-  const activeIssues = new Map(issues.map(({field, reason}) => [field, reason]));
-  for (const [field, error] of fieldErrors) {
-    if (activeIssues.has(field)) continue;
-    field.removeAttribute('aria-invalid');
-    field.removeAttribute('aria-describedby');
-    error.remove();
-    fieldErrors.delete(field);
-  }
-  for (const [field, reason] of activeIssues) {
-    let error = fieldErrors.get(field);
-    if (!error) {
-      error = document.createElement('span');
-      error.className = 'inquiry-field-error';
-      error.id = 'inquiry-error-' + field.name;
-      field.after(error);
-      field.setAttribute('aria-invalid', 'true');
-      field.setAttribute('aria-describedby', error.id);
-      fieldErrors.set(field, error);
-    }
-    if (error.textContent !== reason) error.textContent = reason;
-  }
-  validationHint.hidden = issues.length === 0;
-  const message = issues.length ? validationCopy[homeLocale].summary : '';
-  if (validationHint.textContent !== message) validationHint.textContent = message;
-  return issues.length === 0;
+  const valid=issues.length===0;
+  //수정: The submit action is blocked while invalid, but the control can still explain the errors.//
+  inquirySubmit.setAttribute('aria-disabled',String(!valid));
+  validationHint.hidden=valid;
+  const message=valid?'':'<p>'+validationCopy[homeLocale].summary+'</p><ul>'+inquiryIssueItems(issues)+'</ul>';
+  if (validationHint.innerHTML!==message) validationHint.innerHTML=message;
+  if (inquiryErrorDialog.open) inquiryErrorList.innerHTML=inquiryIssueItems(issues);
+  return valid;
 }
 function refreshInquiryValidity() { syncInquiryValidity(); }
 inquiry.addEventListener('input',refreshInquiryValidity);
 inquiry.addEventListener('change',refreshInquiryValidity);
 window.addEventListener('pageshow',refreshInquiryValidity);
+inquiryErrorDialog.addEventListener('close',()=>{
+  if (!document.getElementById('contact-page').hidden) collectInquiryIssues()[0]?.field.focus();
+});
+syncInquiryValidity();
 
 function draftInquiry() {
   const fields=new FormData(inquiry);
   const service=fields.get('service');
   const rows=[];
-  const addRow = (label, value) => {
-    const number = String.fromCodePoint(0x2474 + rows.length);
-    rows.push(number + " " + label + "\n\n" + value);
-  };
   for (const key of ['name','channel','song','service','subtitle','assets','date','reference','details','credits','creditText']) {
     let value=key==='credits' ? inquiryLabel(creditSelect.checked?'creditsYes':'creditsNo') : fields.get(key)?.trim();
-    if (key === 'creditText' && !creditSelect.checked) continue;
+    if (!value) continue;
     const field=inquiry.elements.namedItem(key);
-    if (value && field instanceof HTMLSelectElement) value=field.selectedOptions[0].textContent;
-    addRow(inquiryLabel(key), value ? '- ' + value : '-');
+    if (field instanceof HTMLSelectElement) value=field.selectedOptions[0].textContent;
+    rows.push(inquiryLabel(key)+' / '+value);
   }
-  if (hasInquiryQuote(service)) {
-    const label = {ko:'견적 구성', ja:'見積もり内容', en:'Estimate details'}[homeLocale];
-    addRow(label, quoteTransferText().split('\n').map(line => '- ' + line).join('\n'));
-  }
+  if (hasInquiryQuote(service)) rows.push(quoteTransferText());
   return rows.join('\n\n');
 }
 
@@ -2036,52 +1984,25 @@ const copySuccess={
   en:'Your completed form has been copied.'
 };
 let inquirySubmission=0;
-const copyButton = document.getElementById('inquiry-copy-draft');
-let copyFeedbackTimer;
-let copyPressAnimation;
-function resetCopyFeedback() {
-  clearTimeout(copyFeedbackTimer);
-  copyButton.removeAttribute('data-copied');
-  copyButton.textContent = homeLocale === 'ko' ? '양식 복사' : commerceStrings.copyDraft[homeLocale === 'ja' ? 0 : 1];
-}
-inquiryDialog.addEventListener('close', resetCopyFeedback);
 async function copyInquiryDraft(selectOnFailure=false) {
   const submission=inquirySubmission;
   try {
     await navigator.clipboard.writeText(inquiryMessage.value);
-    if (submission !== inquirySubmission || !inquiryDialog.open) return;
-    inquiryDraftStatus.textContent = copySuccess[homeLocale];
-    if (selectOnFailure) {
-      copyButton.setAttribute('data-copied', '');
-      copyButton.textContent = {ko:'✓ 복사 완료', ja:'✓ コピーしました', en:'✓ Copied'}[homeLocale];
-      copyFeedbackTimer = setTimeout(resetCopyFeedback, 2000);
-    }
+    if (submission===inquirySubmission && inquiryDialog.open) inquiryDraftStatus.textContent=copySuccess[homeLocale];
   } catch {
-    if (submission !== inquirySubmission || !inquiryDialog.open) return;
-    if (homeLocale === 'ko') inquiryDraftStatus.textContent = '자동으로 복사할 수 없습니다. 아래 양식을 직접 복사해 주세요.';
-    if (selectOnFailure) {
+    if (selectOnFailure && submission===inquirySubmission && inquiryDialog.open) {
       inquiryMessage.focus();
       inquiryMessage.select();
     }
   }
 }
-copyButton.addEventListener('click', () => {
-  resetCopyFeedback();
-  if (!motionPreference.matches && copyButton.animate) {
-    copyPressAnimation?.cancel();
-    copyPressAnimation = copyButton.animate(
-      [{transform:'scale(.97)'}, {transform:'scale(1)'}],
-      {duration:200, easing:'ease-out'}
-    );
-  }
-  copyInquiryDraft(true);
-});
+document.getElementById('inquiry-copy-draft').addEventListener('click', () => copyInquiryDraft(true));
 inquiry.addEventListener('submit', event => {
   event.preventDefault();
-  attemptedInquiry = true;
   const issues=collectInquiryIssues();
   if (!syncInquiryValidity(issues)) {
-    issues[0].field.focus();
+    inquiryErrorList.innerHTML=inquiryIssueItems(issues);
+    if (!inquiryErrorDialog.open) inquiryErrorDialog.showModal();
     return;
   }
   inquirySubmission++;
@@ -2245,8 +2166,6 @@ function renderQuoteCalculator() {
   }).join('');
   const addons=Object.entries(quoteAddons).map(([key,[label,rate]])=>workRow(key,copy[label],rate,switchControl(key),key==='live2d')).join('');
   calculator.innerHTML='<p class="eyebrow">'+copy.eyebrow+'</p><h2 id="quote-heading">'+safeText(copy.title)+'</h2><p class="quote-lead">'+safeText(copy.lead)+'</p>'+
-    '<div class="quote-compact"><div><span>'+safeText(copy.estimate)+'</span><strong id="quote-compact-total"></strong></div>'+
-    '<a href="#quote-summary-panel" id="quote-summary-jump">'+({ko:'견적 내역 보기 ↓',ja:'見積もり明細を見る ↓',en:'View estimate details ↓'}[homeLocale])+'</a></div>'+
     '<div class="quote-layout"><div class="quote-fields"><div class="quote-selected"><span>'+safeText(copy.package)+'</span><strong>'+q.tier.toUpperCase()+'</strong></div>'+
     '<section class="quote-group quote-basics"><h3>'+labels.basics+'</h3><div class="quote-row">'+
     '<label class="quote-select-row"><span class="quote-option-copy"><strong>'+copy.vocalist+'</strong><small>'+safeText(copy.vocalistHint)+'</small></span><input type="number" inputmode="numeric" min="1" max="20" step="1" data-quote="vocalists" value="'+q.vocalists+'"></label>'+
@@ -2255,7 +2174,7 @@ function renderQuoteCalculator() {
     '<section class="quote-group"><h3>'+copy.additional+'</h3><div class="quote-row quote-addons">'+addons+'</div></section>'+
     '<section class="quote-group"><h3>'+copy.usage+'</h3><div class="quote-row quote-usage">'+checkbox('commercial',copy.license,q.tier==='original')+checkbox('rush',copy.rush)+
     '<label class="quote-select-row" id="quote-rush-row"'+(q.rush?'':' hidden')+'><span>'+labels.rushRate+'</span><select data-quote="multiplier"><option value="1.5"'+(q.multiplier===1.5?' selected':'')+'>×1.5</option><option value="2"'+(q.multiplier===2?' selected':'')+'>×2.0</option></select></label></div></section></div>'+
-    '<aside class="quote-summary" id="quote-summary-panel" tabindex="-1" aria-labelledby="quote-summary-label"><p id="quote-summary-label" class="eyebrow">'+copy.estimate+'</p><p class="quote-total quote-number" id="quote-total" aria-live="polite"></p><p>'+copy.estimateNote+'</p><p class="quote-original-note" id="quote-original-note" hidden></p>'+
+    '<aside class="quote-summary"><p class="eyebrow">'+copy.estimate+'</p><p class="quote-total quote-number" id="quote-total" aria-live="polite"></p><p>'+copy.estimateNote+'</p>'+
     '<section class="quote-review" aria-labelledby="quote-review-title"><h3 id="quote-review-title">'+labels.selected+'</h3>'+
     '<dl class="quote-review-settings" id="quote-review-settings"></dl><dl class="quote-review-lines" id="quote-review-lines"></dl>'+
     '<p id="quote-review-empty" hidden>'+labels.noAddons+'</p></section>'+
@@ -2267,17 +2186,7 @@ function renderQuoteCalculator() {
 function updateQuoteTotal() {
   const q=quoteOptions, copy=quoteCopy[homeLocale], labels=quoteUi[homeLocale];
   const result=buildQuote(q,copy,labels);
-  const originalNote = {
-    ko:'오리지널의 최종 제작비와 수익화 조건은 상담에서 확정됩니다.',
-    ja:'Originalの最終料金と収益化条件はご相談時に確定します。',
-    en:'Final Original pricing and monetization terms are confirmed during consultation.'
-  };
-  const total = quoteMoney(result.total);
-  calculator.querySelector('#quote-total').textContent = total;
-  calculator.querySelector('#quote-compact-total').textContent = total;
-  const note = calculator.querySelector('#quote-original-note');
-  note.hidden = q.tier !== 'original';
-  note.textContent = originalNote[homeLocale];
+  calculator.querySelector('#quote-total').textContent=quoteMoney(result.total);
   const reviewRow=(label,value)=>'<div><dt>'+safeText(label)+'</dt><dd>'+safeText(value)+'</dd></div>';
   calculator.querySelector('#quote-review-settings').innerHTML=
     reviewRow(copy.vocalist,String(q.vocalists))+reviewRow(copy.duration,durationLabel(q.duration));
@@ -2326,12 +2235,6 @@ calculator.addEventListener('input',event=>{
   updateQuoteTotal();
 });
 calculator.addEventListener('click',event=>{
-  if (event.target.closest('#quote-summary-jump')) {
-    event.preventDefault();
-    const summary = calculator.querySelector('#quote-summary-panel');
-    summary.focus({preventScroll:true});
-    summary.scrollIntoView({block:'start'});
-  }
   if(event.target.closest('#quote-to-contact')) {
     inquiryQuoteTier=quoteOptions.tier;
     inquiryQuote={...quoteOptions,background:{...quoteOptions.background}};
