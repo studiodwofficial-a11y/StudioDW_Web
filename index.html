@@ -936,6 +936,12 @@ body.light .quote-detail-button { color:#516708; }
 #quote-info .quote-info-body dd { margin:0; font-size:15px; line-height:1.75; word-break:normal; overflow-wrap:anywhere; text-wrap:pretty; }
 #quote-info:lang(ko) dd { word-break:keep-all; }
 #quote-info .quote-info-body dd + dt { margin-top:18px; padding-top:16px; border-top:1px solid var(--estimate-border); }
+#inquiry-complete-dialog .inquiry-dialog-links > * {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; max-width:100%; padding:6px 12px; gap:4px; line-height:1.4;
+}
+#inquiry-complete-dialog .inquiry-dialog-links a { min-width:86px; }
+#inquiry-complete-dialog .inquiry-dialog-links .channel-copy { flex-shrink:0; }
 </style></head>
 <body id="top">
 
@@ -1142,7 +1148,6 @@ body.light .quote-detail-button { color:#516708; }
         <div class="inquiry-dialog-links">
           <span>E-mail : studiodwofficial@gmail.com <button type="button" class="channel-copy" data-contact-value="studiodwofficial@gmail.com" data-channel="E-mail" aria-label="E-mail 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button></span>
           <a href="https://discord.gg/AmreXAvT" target="_blank" rel="noopener">Discord ↗</a>
-          <button type="button" class="channel-copy" data-contact-value="studiodw" data-channel="Discord" aria-label="Discord 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button>
         </div>
         <p data-page-copy="directPayment">한국 원화 또는 대한민국 은행계좌를 통한 결제가 가능한 경우</p>
       </div>
@@ -2052,6 +2057,7 @@ inquiry.addEventListener('submit', event => {
     if (!inquiryErrorDialog.open) inquiryErrorDialog.showModal();
     return;
   }
+  inquirySubmission++;
   copyDraftButton.textContent=copyUi[homeLocale].copy;
   copyDraftButton.classList.remove("copy-done");
   inquiryMessage.value=draftInquiry();
@@ -2060,7 +2066,7 @@ inquiry.addEventListener('submit', event => {
     ?'작성한 양식을 선택해 복사할 수 있습니다.'
     :draftCopy[homeLocale==='ja'?0:1];
   inquiryDialog.showModal();
-  copyInquiryDraft();
+
 });
 
 //수정: 금액은 원 단위 숫자로 입력합니다. packages는 PRICE 카드와 견적 기본 금액, 나머지는 옵션별 계산과 금액 표시를 함께 바꿉니다.//
