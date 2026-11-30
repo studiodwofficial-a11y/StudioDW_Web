@@ -921,6 +921,21 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .quote-fields input[role="switch"],.quote-fields input[role="switch"]::before { transition:none; }
 }
+.quote-detail-button { color:var(--accent); background:transparent; border:0; font:inherit; font-size:.85em; cursor:pointer; padding:4px 6px; }
+body.light .quote-detail-button { color:#516708; }
+.quote-info-body dl { margin:0 0 20px; }
+.quote-info-body dt { font-weight:700; }
+.quote-info-body dd { margin:4px 0 14px; line-height:1.6; color:var(--estimate-muted); }
+.price-panel[data-tier="original"] .price-amount { font-size:clamp(16px,1.65vw,26px); }
+.channel-copy { display:inline-flex; align-items:center; gap:4px; vertical-align:middle; padding:6px; background:transparent; color:inherit; border:0; cursor:pointer; font:inherit; font-size:12px; }
+.channel-copy:hover,.channel-copy:focus-visible { color:var(--accent); }
+#inquiry-copy-draft.copy-done { background:var(--accent); color:#151515; }
+#quote-info { box-sizing:border-box; width:min(720px,calc(100% - 32px)); max-width:calc(100% - 32px); max-height:85vh; overflow:auto; padding:clamp(20px,4vw,36px); }
+#quote-info .quote-info-body dl { margin:18px 0 24px; }
+#quote-info .quote-info-body dt { margin:0 0 6px; font-weight:700; }
+#quote-info .quote-info-body dd { margin:0; font-size:15px; line-height:1.75; word-break:normal; overflow-wrap:anywhere; text-wrap:pretty; }
+#quote-info:lang(ko) dd { word-break:keep-all; }
+#quote-info .quote-info-body dd + dt { margin-top:18px; padding-top:16px; border-top:1px solid var(--estimate-border); }
 </style></head>
 <body id="top">
 
@@ -1054,7 +1069,7 @@ body {
       <p class="price-panel-description" data-page-copy="originalBody">오리지널 곡의 세계관과 이야기를 영상으로 구성합니다.</p>
       
       <p class="price-amount"><span data-package-price="original"></span> <small>KRW</small></p>
-      <p class="price-panel-note" data-page-copy="originalPrice">시작 단가 · 프로젝트별 견적</p>
+      <p class="price-panel-note" data-page-copy="originalPrice">예상 범위 · 프로젝트별 견적</p>
     </div>
   <a class="price-panel-link" href="#price/original" aria-labelledby="price-original-title"></a>
   </article>
@@ -1090,6 +1105,15 @@ body {
       </span>
     </label>
     <label class="inquiry-wide" id="credit-text-row" hidden><span data-page-copy="creditText">영상에 표시할 크레딧 문구</span><input type="text" name="creditText" data-page-placeholder="creditHint" placeholder="표기할 이름과 역할을 입력해 주세요." disabled></label>
+    <label class="inquiry-wide inquiry-credit">
+      <span id="inquiry-budget-label" data-page-copy="budget">예산</span>
+      <span class="credit-switch-options">
+        <span aria-hidden="true" data-page-copy="budgetNo">미정</span>
+        <input type="checkbox" name="budget" role="switch" aria-labelledby="inquiry-budget-label" aria-controls="budget-text-row">
+        <span aria-hidden="true" data-page-copy="budgetYes">예산 입력</span>
+      </span>
+    </label>
+    <label class="inquiry-wide" id="budget-text-row" hidden><span data-page-copy="budgetText">희망 예산</span><input name="budgetText" type="text" data-page-placeholder="budgetHint" placeholder="예: 50만~70만 원" disabled></label>
     <div class="inquiry-wide inquiry-actions">
       <button type="submit" class="commerce-action inquiry-complete" aria-disabled="true" aria-describedby="inquiry-validation" data-page-copy="complete">작성완료</button>
       <div class="inquiry-validation" id="inquiry-validation" aria-live="polite"></div>
@@ -1097,8 +1121,8 @@ body {
   </form>
   <aside class="contact-faq" aria-labelledby="contact-faq-title">
     <dl class="contact-channels">
-      <div><dt>E-mail</dt><dd>studiodwofficial@gmail.com</dd></div>
-      <div><dt>Discord</dt><dd>studiodw</dd></div>
+      <div><dt>E-mail <button type="button" class="channel-copy" data-contact-value="studiodwofficial@gmail.com" data-channel="E-mail" aria-label="E-mail 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button></dt><dd>studiodwofficial@gmail.com</dd></div>
+      <div><dt>Discord <button type="button" class="channel-copy" data-contact-value="studiodw" data-channel="Discord" aria-label="Discord 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button></dt><dd>studiodw</dd></div>
     </dl>
     <h2 id="contact-faq-title" data-page-copy="faq">자주 묻는 질문</h2>
     <div id="contact-faq-items"></div>
@@ -1116,8 +1140,9 @@ body {
     <div class="inquiry-delivery-options">
       <div class="inquiry-delivery-option">
         <div class="inquiry-dialog-links">
-          <span>E-mail : studiodwofficial@gmail.com</span>
+          <span>E-mail : studiodwofficial@gmail.com <button type="button" class="channel-copy" data-contact-value="studiodwofficial@gmail.com" data-channel="E-mail" aria-label="E-mail 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button></span>
           <a href="https://discord.gg/AmreXAvT" target="_blank" rel="noopener">Discord ↗</a>
+          <button type="button" class="channel-copy" data-contact-value="studiodw" data-channel="Discord" aria-label="Discord 복사"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="13" height="14" rx="3"/><rect x="9" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="copy-result" role="status"></span></button>
         </div>
         <p data-page-copy="directPayment">한국 원화 또는 대한민국 은행계좌를 통한 결제가 가능한 경우</p>
       </div>
@@ -1765,7 +1790,7 @@ const inquiryService = document.getElementById('inquiry-service');
 const inquiryMessage = document.getElementById('inquiry-message');
 const commerceStrings = {
   recommended:['おすすめ','Recommended'],
-  originalPrice:['開始料金・企画ごとにお見積もり','Starting rate · Quoted per project'],
+  originalPrice:['料金の目安・企画ごとにお見積もり','Estimated range · Quoted per project'],
   originalBody:['オリジナル楽曲の世界観と物語を映像にします。','We bring your original song’s world and story to the screen.'],
   originalAsk:['Originalのご相談 ↗','Ask about Original ↗'],
   previewPlay:['プレビュー','Preview'],
@@ -1794,6 +1819,7 @@ const commerceStrings = {
   selectOption:['選択','Select'],
   subtitleKo:['韓国語','Korean'], subtitleJa:['日本語','Japanese'], subtitleEn:['英語','English'],
   credits:['動画内の制作者クレジット','On-screen production credit'],
+  budget:['予算','Budget'], budgetNo:['未定','Undecided'], budgetYes:['予算を入力','Specify budget'], budgetText:['ご希望の予算','Preferred budget'],
   creditText:['動画内に表示するクレジット','On-screen credit text'],
   creditsYes:['記載する','Include credit'], creditsNo:['記載しない','Omit credit'],
   service:['制作プラン','Production option'], undecided:['相談して決める','Decide after consultation'],
@@ -1803,9 +1829,9 @@ const commerceStrings = {
   manualCopy:['以下の内容を選択してコピーしてください。','Select and copy the inquiry below.']
 };
 const contactMessages = {
-  ko:{creditHint:'표기할 이름과 역할을 입력해 주세요.',nameHint:'신청자명 또는 활동명을 입력해주세요.',detailsHint:'원하는 분위기, 장면, 영상 사용처 등을 적어 주세요.',subject:'STUDIO DW 제작 문의',copied:'문의 내용을 복사했습니다. 이메일 또는 Discord에 붙여넣어 보내 주세요.',opened:'이메일 앱에서 내용을 확인한 뒤 보내 주세요.'},
-  ja:{creditHint:'表示する名前と担当を入力してください。',nameHint:'お名前または活動名をご入力ください。',detailsHint:'ご希望の雰囲気、シーン、映像の用途などをお知らせください。',subject:'STUDIO DW 制作のご相談',copied:'内容をコピーしました。メールまたはDiscordに貼り付けて送信してください。',opened:'メールアプリで内容をご確認のうえ、送信してください。'},
-  en:{creditHint:'Enter the name and role to show in the video.',nameHint:'Enter your name or creator name.',detailsHint:'Tell us about the mood, scenes, and how you plan to use the video.',subject:'STUDIO DW production inquiry',copied:'Inquiry copied. Paste it into an email or Discord message to send it.',opened:'Review the draft in your email app and send it from there.'}
+  ko:{budgetHint:'예: 50만~70만 원',creditHint:'표기할 이름과 역할을 입력해 주세요.',nameHint:'신청자명 또는 활동명을 입력해주세요.',detailsHint:'원하는 분위기, 장면, 영상 사용처 등을 적어 주세요.',subject:'STUDIO DW 제작 문의',copied:'문의 내용을 복사했습니다. 이메일 또는 Discord에 붙여넣어 보내 주세요.',opened:'이메일 앱에서 내용을 확인한 뒤 보내 주세요.'},
+  ja:{budgetHint:'例：50万〜70万ウォン',creditHint:'表示する名前と担当を入力してください。',nameHint:'お名前または活動名をご入力ください。',detailsHint:'ご希望の雰囲気、シーン、映像の用途などをお知らせください。',subject:'STUDIO DW 制作のご相談',copied:'内容をコピーしました。メールまたはDiscordに貼り付けて送信してください。',opened:'メールアプリで内容をご確認のうえ、送信してください。'},
+  en:{budgetHint:'e.g. 500,000–700,000 KRW',creditHint:'Enter the name and role to show in the video.',nameHint:'Enter your name or creator name.',detailsHint:'Tell us about the mood, scenes, and how you plan to use the video.',subject:'STUDIO DW production inquiry',copied:'Inquiry copied. Paste it into an email or Discord message to send it.',opened:'Review the draft in your email app and send it from there.'}
 };
 
 const faqContent = {
@@ -1817,10 +1843,6 @@ const faqContent = {
     [
       "추가 수정은 불가능한가요?",
       "포함된 수정 횟수와 추가 수정 비용은 제작 타입과 작업 범위에 따라 견적 및 문의 단계에서 안내합니다."
-    ],
-    [
-      "약관 외 내용으로 계약을 진행하고 싶습니다.",
-      "계약서 작성 및 서명 등 작업이 필요하므로, 이메일 또는 디스코드를 통해 연락 부탁드립니다."
     ],
     [
       "이 페이지에서 바로 주문할 수 있나요?",
@@ -1837,10 +1859,6 @@ const faqContent = {
       "修正回数と追加修正料金は、制作プランと作業範囲に応じてご相談・お見積もり時にご案内します。"
     ],
     [
-      "利用規約以外の内容で契約したい場合は？",
-      "契約書の作成・署名などの手続きが必要となるため、メールまたはDiscordからお問い合わせください。"
-    ],
-    [
       "このページからそのまま注文できますか？",
       "当サイトでは注文や決済を受け付けておりません。ご記入の申込フォームをメール、Discord、またはArtmugでお送りください。"
     ]
@@ -1853,10 +1871,6 @@ const faqContent = {
     [
       "Are additional revisions available?",
       "Included revisions and any additional fees depend on the production tier and scope. We confirm them during the quote."
-    ],
-    [
-      "Can I make an agreement outside the standard terms?",
-      "A separate agreement and signature may be required. Please contact Studio DW by email or Discord for consultation."
     ],
     [
       "Can I place an order directly on this page?",
@@ -1874,6 +1888,11 @@ function translateCommerce(locale) {
   inquiry.querySelectorAll('[data-page-placeholder]').forEach(field => {
     field.placeholder=copy[field.dataset.pagePlaceholder];
   });
+  contactPage.querySelectorAll('.channel-copy').forEach(button=>{
+    button.setAttribute('aria-label',button.dataset.channel+' · '+copyUi[locale].copy);
+    button.title=button.getAttribute('aria-label');
+    button.querySelector('.copy-result').textContent='';
+  });
   renderInquiryFaq(locale);
   renderQuoteCalculator();
   syncInquiryValidity();
@@ -1882,16 +1901,18 @@ function inquiryLabel(key) {
   return inquiry.querySelector('[data-page-copy="'+key+'"]').textContent;
 }
 const creditSelect=inquiry.elements.namedItem('credits');
-const creditText=inquiry.elements.namedItem('creditText');
-const creditRow=document.getElementById('credit-text-row');
-function syncCreditField() {
-  const included=creditSelect.checked;
-  creditRow.hidden=!included;
-  creditText.disabled=!included;
+for (const key of ['credits','budget']) {
+  const toggle=inquiry.elements.namedItem(key);
+  const field=inquiry.elements.namedItem(key==='credits'?'creditText':'budgetText');
+  const row=field.closest('label');
+  const sync=()=>{
+    row.hidden=!toggle.checked;
+    field.disabled=!toggle.checked;
+  };
+  toggle.addEventListener('change',sync);
+  window.addEventListener('pageshow',sync);
+  sync();
 }
-creditSelect.addEventListener('change',syncCreditField);
-window.addEventListener('pageshow',syncCreditField);
-syncCreditField();
 
 const inquirySubmit=inquiry.querySelector('.inquiry-complete');
 const validationHint=document.getElementById('inquiry-validation');
@@ -1960,8 +1981,9 @@ function draftInquiry() {
   const fields=new FormData(inquiry);
   const service=fields.get('service');
   const rows=[];
-  for (const key of ['name','channel','song','service','subtitle','assets','date','reference','details','credits','creditText']) {
+  for (const key of ['name','channel','song','service','subtitle','assets','date','reference','details','credits','creditText','budget']) {
     let value=key==='credits' ? inquiryLabel(creditSelect.checked?'creditsYes':'creditsNo') : fields.get(key)?.trim();
+    if(key==='budget') value=fields.get('budgetText')?.trim() || inquiryLabel('budgetNo');
     if (!value) continue;
     const field=inquiry.elements.namedItem(key);
     if (field instanceof HTMLSelectElement) value=field.selectedOptions[0].textContent;
@@ -1983,18 +2005,43 @@ const copySuccess={
   ja:'記入済みのフォームをコピーしました。',
   en:'Your completed form has been copied.'
 };
+const copyUi={
+  ko:{copy:'복사',done:'복사 완료',failed:'복사 실패',manual:'선택된 내용을 직접 복사해 주세요.'},
+  ja:{copy:'コピー',done:'コピーしました',failed:'コピー失敗',manual:'選択された内容を手動でコピーしてください。'},
+  en:{copy:'Copy',done:'Copied',failed:'Copy failed',manual:'Please copy the selected text manually.'}
+};
+const copyDraftButton=document.getElementById('inquiry-copy-draft');
+async function writeClipboard(value,scope) {
+  try { await navigator.clipboard.writeText(value); return true; } catch {
+    const field=document.createElement('textarea');
+    field.value=value;
+    field.style.cssText='position:fixed;left:0;top:0;opacity:0';
+    const focused=document.activeElement;
+    scope.append(field);
+    field.select();
+    try { return document.execCommand('copy'); } catch { return false; }
+    finally { field.remove(); focused?.focus({preventScroll:true}); }
+  }
+}
+contactPage.addEventListener('click',async event=>{
+  const button=event.target.closest('.channel-copy');
+  if(!button) return;
+  const ok=await writeClipboard(button.dataset.contactValue,button.closest('dialog')||contactPage);
+  const result=button.querySelector('.copy-result');
+  result.textContent=ok?'✓ '+copyUi[homeLocale].done:copyUi[homeLocale].failed;
+  clearTimeout(button.feedbackTimer);
+  button.feedbackTimer=setTimeout(()=>{result.textContent='';},2500);
+});
 let inquirySubmission=0;
 async function copyInquiryDraft(selectOnFailure=false) {
-  const submission=inquirySubmission;
-  try {
-    await navigator.clipboard.writeText(inquiryMessage.value);
-    if (submission===inquirySubmission && inquiryDialog.open) inquiryDraftStatus.textContent=copySuccess[homeLocale];
-  } catch {
-    if (selectOnFailure && submission===inquirySubmission && inquiryDialog.open) {
-      inquiryMessage.focus();
-      inquiryMessage.select();
-    }
-  }
+  const submission=++inquirySubmission;
+  const ok=await writeClipboard(inquiryMessage.value,inquiryDialog);
+  if(submission!==inquirySubmission || !inquiryDialog.open) return;
+  const ui=copyUi[homeLocale];
+  copyDraftButton.textContent=ok?'✓ '+ui.done:ui.failed;
+  copyDraftButton.classList.toggle('copy-done',ok);
+  inquiryDraftStatus.textContent=ok?copySuccess[homeLocale]:ui.manual;
+  if(!ok && selectOnFailure) { inquiryMessage.focus(); inquiryMessage.select(); }
 }
 document.getElementById('inquiry-copy-draft').addEventListener('click', () => copyInquiryDraft(true));
 inquiry.addEventListener('submit', event => {
@@ -2005,7 +2052,8 @@ inquiry.addEventListener('submit', event => {
     if (!inquiryErrorDialog.open) inquiryErrorDialog.showModal();
     return;
   }
-  inquirySubmission++;
+  copyDraftButton.textContent=copyUi[homeLocale].copy;
+  copyDraftButton.classList.remove("copy-done");
   inquiryMessage.value=draftInquiry();
   const draftCopy=commerceStrings.selectDraft;
   inquiryDraftStatus.textContent=homeLocale==='ko'
@@ -2017,7 +2065,8 @@ inquiry.addEventListener('submit', event => {
 
 //수정: 금액은 원 단위 숫자로 입력합니다. packages는 PRICE 카드와 견적 기본 금액, 나머지는 옵션별 계산과 금액 표시를 함께 바꿉니다.//
 const quoteRates = {
-  packages:{"standard":40000,"signature":400000,"original":600000},
+  packages:{"standard":50000,"signature":400000,"original":400000},
+  originalMaximum:1200000,
   vocalist:{"standard":8000,"signature":30000},
   duration30sec:{"standard":5000,"signature":30000},
   background:{"twoD":25000,"threeDStarting":50000,"ue5Starting":100000},
@@ -2026,6 +2075,68 @@ const quoteRates = {
 };
 const quoteCopy = {"ko":{"eyebrow":"PRICE CONFIGURATOR","title":"프로젝트 견적 계산","lead":"제작 타입과 옵션을 선택하면 예상 금액이 실시간으로 업데이트됩니다. 변동 가격 및 미확정 조건은 최종 상담을 통해 확정됩니다.","package":"제작 타입","vocalist":"보컬 인원","vocalistHint":"기본 1인 포함 · 2인부터 추가 요금 적용","duration":"영상 길이","durationHint":"기본 3분 30초 포함","background":"배경 디자인","twoD":"2D 배경","threeD":"3D 배경","ue5":"UE5 배경","additional":"추가 제작 옵션","live2d":"Live2D / 캐릭터 모션","thumb":"썸네일 + 로고","shorts":"Shorts / SNS 출력","usage":"사용 및 일정","license":"수익창출 라이선스","rush":"빠른 마감 (배율 협의 필요)","estimate":"예상 금액","estimateNote":"표시 금액은 입력 조건 기준의 예상 견적입니다.","quote":"이 구성으로 문의 작성","partial":"30초 미만의 잔여 구간은 단가/올림 규칙이 확정되지 않아 별도 확인이 필요합니다.","variable":"변동 단가 옵션은 표시된 시작 금액이며 최종 금액은 상담 후 확정됩니다.","rushNote":"빠른 마감은 수익창출 라이선스를 제외한 금액에 선택한 배율을 적용합니다."},"ja":{"eyebrow":"PRICE CONFIGURATOR","title":"制作料金シミュレーター","lead":"制作タイプとオプションを選択すると概算金額がリアルタイムで更新されます。変動料金・未確定条件はお問い合わせ後に確定します。","package":"制作プラン","vocalist":"ボーカル人数","vocalistHint":"基本1名を含む · 2名から追加料金","duration":"動画尺","durationHint":"基本3分30秒を含む","background":"背景デザイン","twoD":"2D背景","threeD":"3D背景","ue5":"UE5背景","additional":"追加制作オプション","live2d":"Live2D / キャラクターモーション","thumb":"サムネイル + ロゴ","shorts":"Shorts / SNS出力","usage":"利用・納期","license":"収益化ライセンス","rush":"特急納品（倍率要相談）","estimate":"概算金額","estimateNote":"表示金額は入力条件に基づく概算です。","quote":"この内容で問い合わせる","partial":"30秒未満の端数は料金・端数処理が未確定のため別途確認が必要です。","variable":"変動料金は開始価格です。最終金額は相談後に確定します。","rushNote":"特急納品は収益化ライセンスを除いた金額に選択した倍率を適用します。"},"en":{"eyebrow":"PRICE CONFIGURATOR","title":"Build your project estimate","lead":"Choose a production tier and options to update the estimate instantly. Variable prices and unconfirmed conditions are finalized during inquiry.","package":"Production tier","vocalist":"Vocalist count","vocalistHint":"Includes 1 vocalist · surcharge starts with vocalist #2","duration":"Video duration","durationHint":"Includes the base duration of 3m 30s","background":"Background design","twoD":"2D Background","threeD":"3D Background","ue5":"UE5 Background","additional":"Additional production","live2d":"Live2D / Character Motion","thumb":"Thumbnail + Logo","shorts":"Shorts / SNS Output","usage":"Usage & schedule","license":"Commercial / Monetization License","rush":"Rush delivery (multiplier to be confirmed)","estimate":"Estimated price","estimateNote":"This is an estimate based on the current selections.","quote":"Continue to contact with this quote","partial":"Any remaining duration under 30 seconds needs confirmation because the rounding rule is not defined.","variable":"Variable-price options are starting prices; the final amount is confirmed during inquiry.","rushNote":"Rush delivery applies the selected multiplier to the amount excluding the monetization license."}};
 
+const quoteDetails = {
+  "ko": {
+    "button": "상세",
+    "separator": " ~ ",
+    "notice": "희망하시는 영상 작업 내용과 사용범위에 따라 견적이 크게 달라질 수 있어, 주문 전 긴밀한 상의가 필요한 타입입니다. 번거로우시겠지만 모쪼록 [CONTACT]의 연락처를 통해 문의해주시면 24시간 이내 회신드리고 있습니다. 감사합니다.",
+    "background": [
+      "After Effects 기본 기능과 사진, 제공받은 배경 일러스트 등의 자료를 활용한 컴포시팅 방식 배경 작업입니다.",
+      "After Effects 기본 기능과 추가 플러그인 등을 활용한 입체 공간 컴포시팅 방식 배경 작업입니다.",
+      "언리얼 엔진 5의 에셋을 활용하거나 레벨을 디자인한 뒤, 배경을 영상 시퀀스로 출력합니다."
+    ],
+    "additional": [
+      "After Effects 퍼펫 툴을 활용한 애니메이팅 작업입니다. 레이어가 분리된 PSD 파일이 필요합니다.",
+      "영상 제작에 사용한 리소스로 썸네일과 텍스트 로고를 제작합니다.",
+      "숏폼 또는 SNS 업로드용으로 크롭한 약 1분 분량의 영상을 고정 포맷으로 별도 제공합니다."
+    ],
+    "usage": [
+      "부분 양도는 타입 기본 견적의 약 80%입니다. 전체 양도는 전체 견적의 100%를 추가합니다.",
+      "단축되는 작업 일정에 따라 추가 금액이 달라지므로 문의 부탁드립니다."
+    ],
+    "partial": "부분 양도 기준"
+  },
+  "ja": {
+    "button": "詳細",
+    "separator": "～",
+    "notice": "ご希望の映像内容やご利用範囲によってお見積もりが大きく変わるため、ご注文前に詳しくご相談いただくプランです。お手数ですが、[CONTACT] に記載の連絡先までお問い合わせください。24時間以内にご返信いたします。どうぞよろしくお願いいたします。",
+    "background": [
+      "After Effectsの標準機能で、写真やご提供いただいた背景イラストなどの素材を合成して背景を制作します。",
+      "After Effectsの標準機能や追加プラグインを使い、立体空間に素材を配置・合成して背景を制作します。",
+      "Unreal Engine 5のアセット活用やレベルデザインで背景を制作し、映像シーケンスとして書き出します。"
+    ],
+    "additional": [
+      "After Effectsのパペットツールでキャラクターを動かします。レイヤー分けされたPSDファイルが必要です。",
+      "映像制作に使用した素材でサムネイルとテキストロゴを制作します。",
+      "ショート動画やSNS投稿用にクロップした約1分の映像を、所定のフォーマットで別途お渡しします。"
+    ],
+    "usage": [
+      "権利の一部譲渡はプラン基本料金の約80％です。全部譲渡はお見積もり総額の100％を追加します。",
+      "短縮する制作日数によって追加料金が変わります。ご希望の納期をご相談ください。"
+    ],
+    "partial": "一部譲渡の概算"
+  },
+  "en": {
+    "button": "Details",
+    "separator": "–",
+    "notice": "Quotes for ORIGINAL projects can vary considerably depending on the video you have in mind and how you plan to use it. Please get in touch using the contact details under [CONTACT] so we can discuss your project before you order. We’ll reply within 24 hours. Thank you.",
+    "background": [
+      "We composite photos, background illustrations you supply, and other assets using the built-in tools in After Effects.",
+      "We arrange and composite elements in 3D space using built-in After Effects tools and additional plug-ins.",
+      "We create backgrounds using Unreal Engine 5 assets or custom level design, then render them as video sequences."
+    ],
+    "additional": [
+      "We animate your character using the Puppet tool in After Effects. A layered PSD with the moving parts on separate layers is required.",
+      "We create a thumbnail and a text logo using assets from your video.",
+      "We provide a separate cropped cut of about one minute for Shorts or social media, in a fixed format."
+    ],
+    "usage": [
+      "A partial transfer of rights costs approximately 80% of the base package price. A full transfer adds 100% of the total project quote.",
+      "The rush fee depends on how much the production schedule needs to be shortened. Please contact us with your deadline."
+    ],
+    "partial": "partial rights transfer"
+  }
+};
 const calculator = document.getElementById('price-calculator');
 const quoteOptions={
   tier:'standard', vocalists:1, duration:210, background:{twoD:0,threeD:0,ue5:0},
@@ -2043,9 +2154,15 @@ const quoteAddons={live2d:['live2d',quoteRates.additional.live2dStarting],thumbn
 const formatQuoteAmount=new Intl.NumberFormat('ko-KR');
 const quoteMoney=amount=>formatQuoteAmount.format(amount)+' KRW';
 const startingQuoteLabels={ko:amount=>amount+'부터',ja:amount=>amount+'〜',en:amount=>'from '+amount};
-document.querySelectorAll('[data-package-price]').forEach(amount=>{
-  amount.textContent=formatQuoteAmount.format(quoteRates.packages[amount.dataset.packagePrice]);
-});
+function renderPackagePrices() {
+  document.querySelectorAll('[data-package-price]').forEach(element=>{
+    const tier=element.dataset.packagePrice;
+    const base=formatQuoteAmount.format(quoteRates.packages[tier]);
+    element.textContent=tier==='original'
+      ? base+quoteDetails[homeLocale].separator+formatQuoteAmount.format(quoteRates.originalMaximum)
+      : base;
+  });
+}
 function buildQuote(q,copy,labels) {
   const items=[{label:q.tier.toUpperCase(),amount:quoteRates.packages[q.tier]}];
   const add=(label,amount)=>items.push({label,amount});
@@ -2061,7 +2178,10 @@ function buildQuote(q,copy,labels) {
   }
   for (const [key,[label,rate]] of Object.entries(quoteAddons)) if(q[key]) add(copy[label],rate);
   const subtotal=items.reduce((sum,item)=>sum+item.amount,0);
-  if(q.commercial && !original) add(copy.license,quoteRates.commercialLicense[q.tier]);
+  if(q.commercial) {
+    if(original) add(copy.license+' ('+quoteDetails[homeLocale].partial+')',Math.round(quoteRates.packages.original*0.8));
+    else add(copy.license,quoteRates.commercialLicense[q.tier]);
+  }
   if(q.rush) add(copy.rush+' × '+q.multiplier,Math.round(subtotal*q.multiplier)-subtotal);
   const notes=[];
   if(over%30) notes.push(copy.partial);
@@ -2137,6 +2257,7 @@ const quoteWorkDescriptions = {
 };
 
 function renderQuoteCalculator() {
+  renderPackagePrices();
   const copy=quoteCopy[homeLocale], labels=quoteUi[homeLocale], q=quoteOptions;
   const options=Array.from({length:16},(_,index)=>{
     const seconds=(index+1)*30;
@@ -2165,14 +2286,18 @@ function renderQuoteCalculator() {
     return workRow(key,copy[key],quantityRates[key],'<select aria-label="'+safeText(copy[key]+' '+labels.quantity)+'" data-background="'+key+'"'+(disabled?' disabled':'')+'>'+choices+'</select>',key!=='twoD');
   }).join('');
   const addons=Object.entries(quoteAddons).map(([key,[label,rate]])=>workRow(key,copy[label],rate,switchControl(key),key==='live2d')).join('');
+  function detailHeading(key) {
+    const detail=quoteDetails[homeLocale].button;
+    return '<h3>'+safeText(copy[key])+' <button type="button" class="quote-detail-button" data-quote-detail="'+key+'" aria-haspopup="dialog" aria-label="'+safeText(copy[key]+' / '+detail)+'">['+safeText(detail)+']</button></h3>';
+  }
   calculator.innerHTML='<p class="eyebrow">'+copy.eyebrow+'</p><h2 id="quote-heading">'+safeText(copy.title)+'</h2><p class="quote-lead">'+safeText(copy.lead)+'</p>'+
     '<div class="quote-layout"><div class="quote-fields"><div class="quote-selected"><span>'+safeText(copy.package)+'</span><strong>'+q.tier.toUpperCase()+'</strong></div>'+
     '<section class="quote-group quote-basics"><h3>'+labels.basics+'</h3><div class="quote-row">'+
     '<label class="quote-select-row"><span class="quote-option-copy"><strong>'+copy.vocalist+'</strong><small>'+safeText(copy.vocalistHint)+'</small></span><input type="number" inputmode="numeric" min="1" max="20" step="1" data-quote="vocalists" value="'+q.vocalists+'"></label>'+
     '<label class="quote-select-row"><span class="quote-option-copy"><strong>'+copy.duration+'</strong><small>'+safeText(copy.durationHint)+'</small></span><select data-quote="duration">'+options+'</select></label></div></section>'+
-    '<section class="quote-group"><h3>'+copy.background+'</h3><div class="quote-row quote-backgrounds">'+background+'</div></section>'+
-    '<section class="quote-group"><h3>'+copy.additional+'</h3><div class="quote-row quote-addons">'+addons+'</div></section>'+
-    '<section class="quote-group"><h3>'+copy.usage+'</h3><div class="quote-row quote-usage">'+checkbox('commercial',copy.license,q.tier==='original')+checkbox('rush',copy.rush)+
+    '<section class="quote-group">'+detailHeading('background')+'<div class="quote-row quote-backgrounds">'+background+'</div></section>'+
+    '<section class="quote-group">'+detailHeading('additional')+'<div class="quote-row quote-addons">'+addons+'</div></section>'+
+    '<section class="quote-group">'+detailHeading('usage')+'<div class="quote-row quote-usage">'+checkbox('commercial',copy.license)+checkbox('rush',copy.rush)+
     '<label class="quote-select-row" id="quote-rush-row"'+(q.rush?'':' hidden')+'><span>'+labels.rushRate+'</span><select data-quote="multiplier"><option value="1.5"'+(q.multiplier===1.5?' selected':'')+'>×1.5</option><option value="2"'+(q.multiplier===2?' selected':'')+'>×2.0</option></select></label></div></section></div>'+
     '<aside class="quote-summary"><p class="eyebrow">'+copy.estimate+'</p><p class="quote-total quote-number" id="quote-total" aria-live="polite"></p><p>'+copy.estimateNote+'</p>'+
     '<section class="quote-review" aria-labelledby="quote-review-title"><h3 id="quote-review-title">'+labels.selected+'</h3>'+
@@ -2181,7 +2306,19 @@ function renderQuoteCalculator() {
     '<ul class="quote-notes" id="quote-notes" hidden></ul>'+
     '<button type="button" class="commerce-action" id="quote-to-contact">'+copy.quote+' ↗</button></aside></div>'+
     '<dialog class="quote-dialog" id="quote-live-notice" aria-labelledby="quote-live-title"><h2 id="quote-live-title">Live2D</h2><p>'+safeText(labels.liveNotice)+'</p><form method="dialog"><button class="commerce-action" autofocus>'+labels.close+'</button></form></dialog>';
+  calculator.insertAdjacentHTML('beforeend','<dialog class="quote-dialog" id="quote-info" aria-labelledby="quote-info-title"><h2 id="quote-info-title"></h2><div class="quote-info-body"></div><form method="dialog"><button class="commerce-action" autofocus>'+safeText(labels.close)+'</button></form></dialog>');
   updateQuoteTotal();
+}
+function showQuoteInfo(key) {
+  const dialog=calculator.querySelector('#quote-info');
+  const copy=quoteCopy[homeLocale], details=quoteDetails[homeLocale];
+  const fields={background:['twoD','threeD','ue5'],additional:['live2d','thumb','shorts'],usage:['license','rush']};
+  const original=key==='original';
+  dialog.querySelector('h2').textContent=original?'ORIGINAL':copy[key];
+  dialog.querySelector('.quote-info-body').innerHTML=original
+    ? '<p>'+safeText(details.notice)+'</p>'
+    : '<dl>'+fields[key].map((field,index)=>'<dt>'+safeText(copy[field])+'</dt><dd>'+safeText(details[key][index]).replace(/([.!?]) +(?=\S)|([。])(?=\S)/g,'$1$2<br>')+'</dd>').join('')+'</dl>';
+  dialog.showModal();
 }
 function updateQuoteTotal() {
   const q=quoteOptions, copy=quoteCopy[homeLocale], labels=quoteUi[homeLocale];
@@ -2202,7 +2339,6 @@ function selectQuoteTier(tier) {
   if (quoteOptions.tier===tier) return;
   quoteOptions.tier=tier;
   if(tier==='standard') quoteOptions.background.threeD=quoteOptions.background.ue5=0;
-  if(tier==='original') quoteOptions.commercial=false;
   renderQuoteCalculator();
 }
 calculator.addEventListener('change',event=>{
@@ -2235,6 +2371,8 @@ calculator.addEventListener('input',event=>{
   updateQuoteTotal();
 });
 calculator.addEventListener('click',event=>{
+  const detail=event.target.closest('[data-quote-detail]');
+  if(detail) showQuoteInfo(detail.dataset.quoteDetail);
   if(event.target.closest('#quote-to-contact')) {
     inquiryQuoteTier=quoteOptions.tier;
     inquiryQuote={...quoteOptions,background:{...quoteOptions.background}};
@@ -2277,6 +2415,7 @@ pricePanels.forEach(panel => {
   link.addEventListener('click',event=>{
     if (link.hash!==location.hash||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
     event.preventDefault();
+    if(panel.card.dataset.tier==="original") showQuoteInfo("original");
     calculator.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth'});
   });
   panel.video.addEventListener('loadeddata',() => panel.card.classList.add('has-frame'));
@@ -2331,6 +2470,7 @@ function markSection() {
   }
   if (priceMatch?.[1]) {
     selectQuoteTier(priceMatch[1]);
+    if(priceMatch[1]==="original" && previousHash!==hash) showQuoteInfo("original");
     calculator.scrollIntoView({behavior:changed||motionPreference.matches?'instant':'smooth'});
   } else if ((changed && view === 'contact') || (priceMatch && previousHash!==hash)) {
     window.scrollTo(0,0);
